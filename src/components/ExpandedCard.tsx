@@ -1,9 +1,10 @@
 import { CalendarEntry } from "@/data/calendarData";
 import { cn } from "@/lib/utils";
 import { X, CalendarPlus, User, Zap, Sparkles, Check } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import StatBar from "./StatBar";
 import PixelArtAvatar from "./PixelArtAvatar";
+import { playParchmentSfx, playMagicShimmerSfx, playQuillScratchSfx, playSwordClangSfx } from "@/lib/sfx";
 
 interface ExpandedCardProps {
   entry: CalendarEntry;
@@ -44,8 +45,19 @@ const generateIcs = (entry: CalendarEntry): string => {
 
 const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   const [copied, setCopied] = useState(false);
+  const isFiction = entry.category === "fiction";
+
+  // Play open SFX
+  useEffect(() => {
+    if (isFiction) {
+      playMagicShimmerSfx();
+    } else {
+      playParchmentSfx();
+    }
+  }, []);
 
   const handleAddToCalendar = () => {
+    if (isFiction) playSwordClangSfx(); else playQuillScratchSfx();
     const icsContent = generateIcs(entry);
     const blob = new Blob([icsContent], { type: "text/calendar" });
     const url = URL.createObjectURL(blob);
@@ -58,8 +70,7 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const isFiction = entry.category === "fiction";
-  const isDnD = isFiction; // fiction & scifi get D&D style
+  const isDnD = isFiction;
 
   // Style tokens
   const accentTextClass = isDnD ? "dnd-accent-text" : "rs-teal-text";

@@ -25,6 +25,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "Aragorn",
     type: "character",
     category: "fiction",
+    genre: "fantasy",
     month: 3,
     day: 1,
     description:
@@ -44,6 +45,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "Sherlock Holmes",
     type: "character",
     category: "fiction",
+    genre: "fantasy",
     month: 1,
     day: 6,
     description:
@@ -63,6 +65,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "Battle of Helm's Deep",
     type: "event",
     category: "fiction",
+    genre: "fantasy",
     month: 3,
     day: 3,
     description:
@@ -82,6 +85,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "Gandalf",
     type: "character",
     category: "fiction",
+    genre: "fantasy",
     month: 1,
     day: 15,
     description:
@@ -101,6 +105,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "The Red Wedding",
     type: "event",
     category: "fiction",
+    genre: "fantasy",
     month: 6,
     day: 12,
     description:
@@ -120,6 +125,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "Luke Skywalker",
     type: "character",
     category: "fiction",
+    genre: "scifi",
     month: 5,
     day: 4,
     description:
@@ -142,6 +148,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "Leonardo da Vinci",
     type: "character",
     category: "nonfiction",
+    genre: "history",
     month: 4,
     day: 15,
     description:
@@ -161,6 +168,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "Moon Landing",
     type: "event",
     category: "nonfiction",
+    genre: "history",
     month: 7,
     day: 20,
     description:
@@ -180,6 +188,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "Nikola Tesla",
     type: "character",
     category: "nonfiction",
+    genre: "history",
     month: 7,
     day: 10,
     description:
@@ -199,6 +208,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "Cleopatra",
     type: "character",
     category: "nonfiction",
+    genre: "history",
     month: 1,
     day: 1,
     description:
@@ -218,6 +228,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "Fall of Constantinople",
     type: "event",
     category: "nonfiction",
+    genre: "history",
     month: 5,
     day: 29,
     description:

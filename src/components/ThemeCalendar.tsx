@@ -132,9 +132,8 @@ const ThemeCalendar = () => {
     <div className="min-h-screen bg-background px-3 py-4 md:p-8">
       <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-3 md:mb-6">
+        <div className="flex items-center justify-center mb-3 md:mb-6">
           <CategoryToggle value={category} onChange={setCategory} />
-          <ViewToggle value={viewMode} onChange={setViewMode} />
         </div>
 
         {/* Navigation */}
@@ -342,6 +341,9 @@ const ThemeCalendar = () => {
             </div>
           </>
         )}
+        <div className="flex items-center justify-center mt-4 md:mt-6">
+          <ViewToggle value={viewMode} onChange={setViewMode} />
+        </div>
       </div>
 
       {/* Expanded card overlay */}

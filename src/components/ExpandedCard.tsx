@@ -1,6 +1,6 @@
 import { CalendarEntry } from "@/data/calendarData";
 import { cn } from "@/lib/utils";
-import { X, CalendarPlus, User, Zap, Sparkles, Check } from "lucide-react";
+import { X, CalendarPlus, User, Zap, Sparkles, Check, Share2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import StatBar from "./StatBar";
 import PixelArtAvatar from "./PixelArtAvatar";

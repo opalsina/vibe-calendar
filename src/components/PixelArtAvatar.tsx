@@ -398,6 +398,84 @@ const HelmsDeepSVG = () => (
   </svg>
 );
 
+const ConstantinopleSVG = () => (
+  <svg width="100%" height="100%" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" style={{ imageRendering: "pixelated", background: "#1a1a1a" }}>
+    <defs>
+      <g id="constantinople_bg">
+        <path d="M0 13 H16 V16 H0 Z" fill="#2980b9" />
+        <g>
+          <rect x="2" y="14" width="1" height="0.3" fill="white" opacity="0.3" />
+          <rect x="7" y="15" width="1.5" height="0.3" fill="white" opacity="0.2" />
+          <rect x="12" y="14" width="1" height="0.3" fill="white" opacity="0.4" />
+          <animateTransform attributeName="transform" type="translate" values="0 0; 1 0; 0 0" dur="1s" repeatCount="indefinite" />
+        </g>
+        <rect x="0" y="7" width="16" height="6" fill="#7f8c8d" />
+        <rect x="1" y="7" width="0.5" height="6" fill="#34495e" opacity="0.4" />
+        <rect x="5" y="7" width="0.5" height="6" fill="#34495e" opacity="0.4" />
+        <rect x="9" y="7" width="0.5" height="6" fill="#34495e" opacity="0.4" />
+        <rect x="13" y="7" width="0.5" height="6" fill="#34495e" opacity="0.4" />
+        <rect x="2" y="6" width="2" height="1" fill="#7f8c8d" />
+        <rect x="6" y="5" width="2" height="2" fill="#7f8c8d" />
+        <rect x="10" y="6" width="2" height="1" fill="#7f8c8d" />
+        <path d="M0 7 L2 4 L4 6 L6 3 L8 5 L10 2 L12 4 L14 1 L16 3 V7 H0 Z" fill="#050810" />
+        <circle cx="10" cy="2" r="1.5" fill="#f1c40f" opacity="0.7" />
+      </g>
+      <g id="byzantine_torso">
+        <rect x="6" y="2.5" width="4" height="4" fill="#7f8c8d" />
+        <rect x="6" y="2.5" width="4" height="0.5" fill="#bdc3c7" />
+        <rect x="6.5" y="4.5" width="1" height="1" fill="#2d3436" />
+        <rect x="8.5" y="4.5" width="1" height="1" fill="#2d3436" />
+        <rect x="5.5" y="1.5" width="5" height="1.5" fill="#e74c3c" />
+        <rect x="7" y="1.5" width="2" height="1" fill="#f1c40f" opacity="0.7" />
+        <rect x="4" y="6.5" width="8" height="5" fill="#4a4a4a" />
+        <rect x="5.5" y="7" width="1" height="1" fill="#bdc3c7" opacity="0.4" />
+        <rect x="9.5" y="7" width="1" height="1" fill="#bdc3c7" opacity="0.4" />
+        <rect x="3" y="6.5" width="1" height="2.5" fill="#4a4a4a" />
+        <rect x="12" y="6.5" width="1" height="2.5" fill="#4a4a4a" />
+      </g>
+      <g id="byzantine_set_a">
+        <rect x="1.5" y="2" width="0.5" height="13" fill="#8e6e46" />
+        <rect x="1" y="2" width="1.5" height="1" fill="#bdc3c7" />
+        <rect x="1.2" y="2.2" width="1.1" height="0.6" fill="white">
+          <animate attributeName="opacity" values="0;1;0" dur="1s" repeatCount="indefinite" />
+        </rect>
+        <rect x="3" y="9" width="1.2" height="2.5" fill="#4a4a4a" />
+        <rect x="3" y="11" width="1.2" height="0.5" fill="#bdc3c7" opacity="0.6" />
+        <rect x="5.5" y="11.5" width="2" height="3.5" fill="#2d3436" />
+        <rect x="5.5" y="14.5" width="2" height="0.5" fill="#8e6e46" />
+      </g>
+      <g id="byzantine_set_b">
+        <rect x="12.5" y="6.5" width="3" height="4" fill="#e74c3c" />
+        <rect x="13.5" y="7.5" width="1" height="2" fill="#f1c40f" opacity="0.7" />
+        <rect x="11.8" y="9" width="1.2" height="2.5" fill="#4a4a4a" />
+        <rect x="11.8" y="11.5" width="1.2" height="0.5" fill="#d4a373" />
+        <rect x="8.5" y="11.5" width="2" height="3.5" fill="#2d3436" />
+        <rect x="8.5" y="14.5" width="2" height="0.5" fill="#8e6e46" />
+      </g>
+    </defs>
+    <rect x="4" y="15" width="8" height="0.5" fill="black" opacity="0.1" />
+    <use href="#constantinople_bg" />
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -1; 0 0" dur="0.6s" repeatCount="indefinite" />
+      <use href="#byzantine_set_a" />
+    </g>
+    <g transform="translate(0, -1)">
+      <animateTransform attributeName="transform" type="translate" values="0 -1; 0 0; 0 -1" dur="0.6s" repeatCount="indefinite" />
+      <use href="#byzantine_set_b" />
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 0.2; 0 0" dur="0.3s" repeatCount="indefinite" />
+      <use href="#byzantine_torso" />
+    </g>
+    <circle cx="2" cy="2" r="0.1" fill="white">
+      <animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="14" cy="4" r="0.1" fill="white">
+      <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" />
+    </circle>
+  </svg>
+);
+
 const characterMap: Record<string, () => JSX.Element> = {
   gandalf: GandalfSVG,
   sherlock: SherlockSVG,
@@ -405,6 +483,7 @@ const characterMap: Record<string, () => JSX.Element> = {
   astronaut: AstronautSVG,
   tesla: TeslaSVG,
   helmsdeep: HelmsDeepSVG,
+  constantinople: ConstantinopleSVG,
 };
 
 const PixelArtAvatar = ({ characterType, size = 128, className = "" }: PixelArtAvatarProps) => {

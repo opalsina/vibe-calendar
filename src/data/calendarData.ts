@@ -18,6 +18,7 @@ import mehrunesDagonGif from "@/assets/mehrunes-dagon.gif";
 import stalinGif from "@/assets/stalin.gif";
 import johnWickGif from "@/assets/john-wick.gif";
 import juliusCaesarGif from "@/assets/julius-caesar.gif";
+import juliusCaesarThumb from "@/assets/julius-caesar-thumb.jpg";
 import kratosGif from "@/assets/kratos.gif";
 import steveJobsGif from "@/assets/steve-jobs.gif";
 
@@ -658,6 +659,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Intrigue", value: 95 },
     ],
     gif: juliusCaesarGif,
+    image: juliusCaesarThumb,
     legendary: true,
     funFacts: [
       "Caesar was stabbed 23 times, but a physician later determined only one wound was fatal.",

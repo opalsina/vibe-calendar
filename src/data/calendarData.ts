@@ -15,6 +15,7 @@ export interface CalendarEntry {
   genre: Genre;
   month: number; // 1-12
   day: number;
+  year: number;
   description: string;
   stats: { label: string; value: number }[];
   image?: string;

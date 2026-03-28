@@ -4,6 +4,7 @@ import titanicIcon from "@/assets/titanic-icon.png";
 import aragornGif from "@/assets/aragorn.gif";
 import davinciGif from "@/assets/davinci.gif";
 import gokuGif from "@/assets/goku.gif";
+import batmanGif from "@/assets/batman.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -311,6 +312,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "Goku's Saiyan name is Kakarot, given to him before he was sent to Earth as a baby.",
       "Akira Toriyama based Goku on Sun Wukong, the Monkey King from the Chinese novel Journey to the West.",
+    ],
+  },
+  {
+    id: "f8",
+    name: "Bruce Wayne (Batman)",
+    type: "character",
+    category: "fiction",
+    genre: "scifi",
+    month: 4,
+    day: 7,
+    year: 1939,
+    description:
+      "The Dark Knight of Gotham City. Billionaire philanthropist by day, masked vigilante by night. Armed with intellect, martial arts mastery, and an arsenal of gadgets.",
+    stats: [
+      { label: "Intellect", value: 96 },
+      { label: "Combat", value: 94 },
+      { label: "Stealth", value: 92 },
+    ],
+    image: "/assets/batman-icon.jpg",
+    gif: batmanGif,
+    funFacts: [
+      "Batman first appeared in Detective Comics #27 in May 1939, created by Bob Kane and Bill Finger.",
+      "Bruce Wayne's fortune is estimated at over $9 billion, making him one of the richest fictional characters.",
     ],
   },
 ];

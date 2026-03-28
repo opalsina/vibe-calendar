@@ -280,6 +280,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Impact", value: 100 },
       { label: "Legacy", value: 98 },
     ],
+    pixelArtType: "constantinople",
     funFacts: [
       "The Ottoman cannons were so massive they could only fire seven times a day.",
       "The fall ended 1,100 years of Roman imperial rule in the East.",

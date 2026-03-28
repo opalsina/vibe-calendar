@@ -1,6 +1,7 @@
 import { CalendarEntry } from "@/data/calendarData";
 import { cn } from "@/lib/utils";
-import { X, CalendarPlus, User, Zap, Sparkles } from "lucide-react";
+import { X, CalendarPlus, User, Zap, Sparkles, Check } from "lucide-react";
+import { useState } from "react";
 import StatBar from "./StatBar";
 
 interface ExpandedCardProps {
@@ -8,7 +9,60 @@ interface ExpandedCardProps {
   onClose: () => void;
 }
 
+const generateIcs = (entry: CalendarEntry): string => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(entry.month).padStart(2, "0");
+  const day = String(entry.day).padStart(2, "0");
+  const dateStr = `${year}${month}${day}`;
+
+  const description = [
+    entry.description,
+    "",
+    ...(entry.funFacts?.length ? ["Fun Facts:", ...entry.funFacts.map((f, i) => `${i + 1}. ${f}`)] : []),
+    "",
+    `Category: ${entry.category === "fiction" ? "Fiction" : "Historical"}`,
+    `Type: ${entry.type === "character" ? "Character" : "Event"}`,
+    ...(entry.stats.map(s => `${s.label}: ${s.value}/100`)),
+  ].join("\\n");
+
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//ThemeCalendar//EN",
+    "BEGIN:VEVENT",
+    `DTSTART;VALUE=DATE:${dateStr}`,
+    `DTEND;VALUE=DATE:${dateStr}`,
+    `SUMMARY:${entry.name}`,
+    `DESCRIPTION:${description}`,
+    `UID:${entry.id}@themecalendar`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+};
+
 const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleAddToCalendar = async () => {
+    const icsContent = generateIcs(entry);
+    const blob = new Blob([icsContent], { type: "text/calendar" });
+    const url = URL.createObjectURL(blob);
+
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback: download the file directly
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${entry.name.replace(/\s+/g, "_")}.ics`;
+      a.click();
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
   return (
     <div
       className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-background/80 backdrop-blur-sm"
@@ -85,11 +139,14 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
           )}
 
           <button
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-display tracking-wide transition-all duration-200 w-full md:w-auto justify-center md:justify-start rs-button"
-            onClick={() => {/* .ics export – future feature */}}
+            className={cn(
+              "flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-display tracking-wide transition-all duration-200 w-full md:w-auto justify-center md:justify-start rs-button",
+              copied && "opacity-80"
+            )}
+            onClick={handleAddToCalendar}
           >
-            <CalendarPlus className="w-4 h-4" />
-            Add to Calendar
+            {copied ? <Check className="w-4 h-4" /> : <CalendarPlus className="w-4 h-4" />}
+            {copied ? "Link Copied!" : "Add to Calendar"}
           </button>
         </div>
       </div>

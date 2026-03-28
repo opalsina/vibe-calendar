@@ -314,7 +314,7 @@ export const calendarEntries: CalendarEntry[] = [
       "Every Fallout game starts or references the exact time the bombs fell: 9:47 AM.",
       "The bombs were dropped on October 23, 2077."
     ]
-  }
+  },
 
   // Non-fiction
   {

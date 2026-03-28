@@ -13,6 +13,7 @@ import einsteinGif from "@/assets/einstein.gif";
 import gagarinGif from "@/assets/gagarin.gif";
 import dobbyGif from "@/assets/dobby.gif";
 import katnissGif from "@/assets/katniss.gif";
+import elizabethGif from "@/assets/elizabeth.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -532,6 +533,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "Suzanne Collins was inspired by channel-surfing between reality TV and Iraq War coverage.",
       "Katniss is named after an edible aquatic plant, also known as arrowhead — fitting for an archer.",
+    ],
+  },
+  {
+    id: "nf13",
+    name: "Queen Elizabeth II",
+    type: "character",
+    category: "nonfiction",
+    genre: "history",
+    month: 4,
+    day: 21,
+    year: 1926,
+    description:
+      "Queen Elizabeth II was the longest-reigning female monarch in British history, serving as Queen of the United Kingdom and other Commonwealth realms for over 70 years, from 1952 until her death in 2022.",
+    stats: [
+      { label: "Influence", value: 97 },
+      { label: "Legacy", value: 99 },
+      { label: "Charisma", value: 88 },
+    ],
+    image: "/assets/elizabeth-icon.jpg",
+    gif: elizabethGif,
+    funFacts: [
+      "Elizabeth II was a trained mechanic and military truck driver during World War II.",
+      "She owned over 30 corgis during her lifetime and helped create the 'dorgi' breed by crossing a corgi with a dachshund.",
     ],
   },
 ];

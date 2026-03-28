@@ -16,6 +16,7 @@ import katnissGif from "@/assets/katniss.gif";
 import elizabethGif from "@/assets/elizabeth.gif";
 import mehrunesDagonGif from "@/assets/mehrunes-dagon.gif";
 import stalinGif from "@/assets/stalin.gif";
+import johnWickGif from "@/assets/john-wick.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -607,6 +608,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "Stalin's inner circle was reportedly too afraid to call a doctor when he suffered his fatal stroke, delaying medical aid for hours.",
       "His real surname was Jughashvili — 'Stalin' means 'Man of Steel' in Russian, a name he adopted as a revolutionary.",
+    ],
+  },
+  {
+    id: "f12",
+    name: "John Wick's Return",
+    type: "event",
+    category: "fiction",
+    genre: "scifi",
+    month: 3,
+    day: 15,
+    year: 2014,
+    description:
+      "After the murder of his puppy — a final gift from his late wife — retired hitman John Wick returns to the criminal underworld. His path of vengeance takes him from New York to Rome, breaking the sacred rules of the Continental and igniting a war with the High Table.",
+    stats: [
+      { label: "Combat", value: 100 },
+      { label: "Drama", value: 92 },
+      { label: "Impact", value: 90 },
+    ],
+    image: "/assets/john-wick-icon.jpg",
+    gif: johnWickGif,
+    funFacts: [
+      "Keanu Reeves performed approximately 90% of his own stunts in the John Wick films.",
+      "The Continental Hotel was inspired by real-world members-only clubs and the concept of criminal safe havens in fiction.",
     ],
   },
 ];

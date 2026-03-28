@@ -6,24 +6,33 @@ interface StatBarProps {
   colorIndex: number;
 }
 
-const colorClasses = [
-  "bg-stat-1",
-  "bg-stat-2",
-  "bg-stat-3",
+const barColors = [
+  { fill: "bg-[hsl(0,72%,55%)]", border: "border-[hsl(0,50%,35%)]", track: "bg-[hsl(40,30%,90%)]" },
+  { fill: "bg-[hsl(35,85%,55%)]", border: "border-[hsl(35,60%,35%)]", track: "bg-[hsl(40,30%,90%)]" },
+  { fill: "bg-[hsl(45,80%,55%)]", border: "border-[hsl(45,60%,35%)]", track: "bg-[hsl(40,30%,90%)]" },
 ];
 
 const StatBar = ({ label, value, colorIndex }: StatBarProps) => {
+  const colors = barColors[colorIndex % 3];
+
   return (
     <div className="flex flex-col gap-0.5">
-      <div className="flex justify-between text-[10px] font-display tracking-wider">
-        <span className="text-foreground/70">{label}</span>
-        <span className="text-foreground/50">{value}</span>
-      </div>
-      <div className="h-1.5 rounded-full bg-background/60 backdrop-blur-sm overflow-hidden">
+      <span className="text-[10px] font-display tracking-wider text-foreground/70">{label}</span>
+      <div className={cn(
+        "h-4 rounded-sm border-2 overflow-hidden relative",
+        colors.border,
+        colors.track
+      )}>
         <div
-          className={cn("h-full rounded-full transition-all duration-700", colorClasses[colorIndex % 3])}
+          className={cn(
+            "h-full transition-all duration-700 rounded-sm",
+            colors.fill
+          )}
           style={{ width: `${value}%` }}
         />
+        <span className="absolute inset-0 flex items-center justify-end pr-1.5 text-[9px] font-display text-foreground/60">
+          {value}
+        </span>
       </div>
     </div>
   );

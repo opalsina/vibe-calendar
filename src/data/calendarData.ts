@@ -2,6 +2,7 @@ import lukeCardviewGif from "@/assets/luke-cardview.gif";
 import titanicGif from "@/assets/titanic.gif";
 import titanicIcon from "@/assets/titanic-icon.png";
 import aragornGif from "@/assets/aragorn.gif";
+import davinciGif from "@/assets/davinci.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";

@@ -66,12 +66,12 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   const cardClass = isDnD ? "dnd-card dnd-stone-frame" : "rs-card rs-stone-frame";
   const buttonClass = isDnD ? "dnd-button" : "rs-button";
   const closeButtonBg = isDnD
-    ? "bg-[hsl(260,25%,22%)] border-[hsl(260,35%,35%)] text-[hsl(45,90%,65%)] hover:bg-[hsl(260,25%,30%)]"
+    ? "bg-[hsl(195,30%,18%)] border-[hsl(35,50%,38%)] text-[hsl(38,75%,65%)] hover:bg-[hsl(195,30%,24%)]"
     : "bg-[hsl(30,18%,22%)] border-[hsl(var(--rs-stone))] text-[hsl(var(--rs-gold))] hover:bg-[hsl(30,18%,28%)]";
   const imageBg = isDnD
-    ? "bg-[hsl(240,15%,12%)] border-[hsl(260,35%,30%)]"
+    ? "bg-[hsl(200,30%,12%)] border-[hsl(35,50%,38%)]"
     : "bg-[hsl(30,18%,16%)] border-[hsl(var(--rs-stone))]";
-  const bulletColor = isDnD ? "bg-[hsl(45,90%,65%/0.6)]" : "bg-[hsl(var(--rs-teal)/0.6)]";
+  const bulletColor = isDnD ? "bg-[hsl(38,75%,65%/0.6)]" : "bg-[hsl(var(--rs-teal)/0.6)]";
 
   return (
     <div

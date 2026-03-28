@@ -10,6 +10,7 @@ export interface CalendarEntry {
   day: number;
   description: string;
   stats: { label: string; value: number }[];
+  image?: string;
 }
 
 export const calendarEntries: CalendarEntry[] = [

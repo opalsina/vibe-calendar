@@ -1,7 +1,8 @@
 import { CalendarEntry } from "@/data/calendarData";
 import { cn } from "@/lib/utils";
 import { X, CalendarPlus, User, Zap, Sparkles, Check, Share2 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import html2canvas from "html2canvas";
 import StatBar from "./StatBar";
 import PixelArtAvatar from "./PixelArtAvatar";
 import MagicalBackground from "./MagicalBackground";
@@ -47,6 +48,7 @@ const generateIcs = (entry: CalendarEntry): string => {
 const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
   const isFiction = entry.category === "fiction";
 
   // Play open SFX + music
@@ -76,32 +78,32 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   };
 
   const handleShare = async () => {
-    const dateStr = new Date(2024, entry.month - 1, entry.day).toLocaleDateString("en-US", { month: "long", day: "numeric" });
-    const statsStr = entry.stats.map(s => `${s.label}: ${s.value}/100`).join("\n");
-    const factsStr = entry.funFacts?.length ? "\n\nFun Facts:\n" + entry.funFacts.map((f, i) => `${i + 1}. ${f}`).join("\n") : "";
-    const text = [
-      `📅 ${entry.name}`,
-      `${dateStr}, ${entry.year}${entry.year < 0 ? " BC" : ""}`,
-      `${entry.category === "fiction" ? "🎭 Fiction" : "📜 Historical"} · ${entry.type === "character" ? "Character" : "Event"}`,
-      "",
-      entry.description,
-      "",
-      "Stats:",
-      statsStr,
-      factsStr,
-    ].join("\n");
-
+    if (!cardRef.current) return;
     try {
-      await navigator.clipboard.writeText(text);
-      setShared(true);
-      setTimeout(() => setShared(false), 2000);
+      const canvas = await html2canvas(cardRef.current, {
+        backgroundColor: null,
+        useCORS: true,
+        scale: 2,
+      });
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        try {
+          await navigator.clipboard.write([
+            new ClipboardItem({ "image/png": blob }),
+          ]);
+        } catch {
+          // Fallback: download the image
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${entry.name.replace(/\s+/g, "_")}_card.png`;
+          a.click();
+          URL.revokeObjectURL(url);
+        }
+        setShared(true);
+        setTimeout(() => setShared(false), 2000);
+      }, "image/png");
     } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
       setShared(true);
       setTimeout(() => setShared(false), 2000);
     }
@@ -126,7 +128,8 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
       className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-background/80 backdrop-blur-sm"
       onClick={onClose}
     >
-      <div
+        <div
+          ref={cardRef}
         onClick={(e) => e.stopPropagation()}
         className={cn(
           "relative w-full max-h-[90vh] md:max-w-lg rounded-t-xl md:rounded-xl overflow-y-auto animate-fade-in",

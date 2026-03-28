@@ -52,10 +52,10 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   useEffect(() => {
     if (isFiction) {
       playMagicShimmerSfx();
-      playDorianConceptMusic(5);
+      playDorianConceptMusic();
     } else {
       playParchmentSfx();
-      playGoldenBrownMusic(5);
+      playGoldenBrownMusic();
     }
     return () => stopMusic(0.5);
   }, []);

@@ -8,6 +8,7 @@ import batmanGif from "@/assets/batman.gif";
 import chernobylGif from "@/assets/chernobyl.gif";
 import simoHayhaGif from "@/assets/simo-hayha.gif";
 import johnCenaGif from "@/assets/john-cena.gif";
+import vangoghGif from "@/assets/vangogh.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";

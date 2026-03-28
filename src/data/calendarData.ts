@@ -2,6 +2,7 @@ import lukeCardviewGif from "@/assets/luke-cardview.gif";
 import titanicGif from "@/assets/titanic.gif";
 import titanicIcon from "@/assets/titanic-icon.png";
 import aragornGif from "@/assets/aragorn.gif";
+import davinciGif from "@/assets/davinci.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -178,6 +179,8 @@ export const calendarEntries: CalendarEntry[] = [
       "Da Vinci wrote his notes in mirror script — right to left — possibly to keep them secret.",
       "He designed a rudimentary helicopter and tank over 400 years before they were built.",
     ],
+    image: "/assets/davinci-icon.jpg",
+    gif: davinciGif,
   },
   {
     id: "nf2",

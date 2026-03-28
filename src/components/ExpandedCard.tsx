@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { X, CalendarPlus, User, Zap, Sparkles, Check } from "lucide-react";
 import { useState } from "react";
 import StatBar from "./StatBar";
+import PixelArtAvatar from "./PixelArtAvatar";
 
 interface ExpandedCardProps {
   entry: CalendarEntry;
@@ -76,10 +77,12 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
               <img src={entry.gif} alt={entry.name} className="h-full w-full object-contain rounded-lg" />
             ) : entry.image ? (
               <img src={entry.image} alt={entry.name} className="h-full w-full object-contain rounded-lg" />
+            ) : entry.pixelArtType ? (
+              <PixelArtAvatar characterType={entry.pixelArtType} size={180} className="rounded-lg" />
             ) : (
               <div className="flex flex-col items-center gap-2 text-muted-foreground">
                 {entry.type === "character" ? <User className="w-10 h-10 md:w-12 md:h-12" /> : <Zap className="w-10 h-10 md:w-12 md:h-12" />}
-                <span className="text-[10px] md:text-xs font-body italic">GIF placeholder</span>
+                <span className="text-[10px] md:text-xs font-body italic">No image</span>
               </div>
             )}
           </div>

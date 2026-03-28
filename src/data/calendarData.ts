@@ -28,6 +28,7 @@ export interface CalendarEntry {
   stats: { label: string; value: number }[];
   image?: string;
   gif?: string;
+  pixelArtType?: string;
   funFacts?: string[];
 }
 
@@ -114,6 +115,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Wisdom", value: 98 },
       { label: "Charisma", value: 80 },
     ],
+    pixelArtType: "gandalf",
     funFacts: [
       "Gandalf is over 2,000 years old in Middle-earth, but his true spirit is timeless as a Maia.",
       "He is one of only three beings to have wielded an Elven Ring of Power.",

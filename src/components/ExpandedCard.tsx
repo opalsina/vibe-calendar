@@ -51,16 +51,27 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const isFiction = entry.category === "fiction";
 
-  // Play open SFX + music
+  // Play open SFX first, then start music after SFX ends
   useEffect(() => {
     if (isFiction) {
-      playMagicShimmerSfx();
-      playDorianConceptMusic();
+      playMagicShimmerSfx(); // ~0.5s duration
     } else {
-      playParchmentSfx();
-      playGoldenBrownMusic();
+      playParchmentSfx(); // ~0.35s duration
     }
-    return () => stopMusic(0.5);
+    // Delay music start until SFX finishes
+    const sfxDuration = isFiction ? 600 : 450;
+    const musicTimer = setTimeout(() => {
+      if (isFiction) {
+        playDorianConceptMusic();
+      } else {
+        playGoldenBrownMusic();
+      }
+    }, sfxDuration);
+
+    return () => {
+      clearTimeout(musicTimer);
+      stopMusic(0.5);
+    };
   }, []);
 
   const handleAddToCalendar = () => {

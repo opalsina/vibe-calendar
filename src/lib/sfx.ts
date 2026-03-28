@@ -31,23 +31,44 @@ export const stopMusic = (fadeDuration = 0.5) => {
   }, stepTime);
 };
 
-/** Play an MP3 file from public/assets */
-const playMusicFile = (src: string) => {
+/** Play an MP3/M4A file from public/assets, auto-stop after duration with fade */
+const playMusicFile = (src: string, duration = 5, fadeOut = 1) => {
   stopMusic(0.3);
   const audio = new Audio(src);
   audio.volume = 0.4;
   currentAudio = audio;
   audio.play().catch(() => {});
+  
+  // Start fading out before the end
+  const fadeStart = (duration - fadeOut) * 1000;
+  if (fadeStart > 0) {
+    setTimeout(() => {
+      if (currentAudio !== audio) return;
+      const steps = 20;
+      const stepTime = (fadeOut * 1000) / steps;
+      const volStep = audio.volume / steps;
+      const interval = setInterval(() => {
+        if (audio.volume - volStep <= 0) {
+          audio.volume = 0;
+          audio.pause();
+          clearInterval(interval);
+          if (currentAudio === audio) currentAudio = null;
+        } else {
+          audio.volume -= volStep;
+        }
+      }, stepTime);
+    }, fadeStart);
+  }
 };
 
-/** Historical music: Medieval loop (CC-BY 3.0, remaxim @ OpenGameArt) */
+/** Historical music: uploaded theme */
 export const playGoldenBrownMusic = () => {
-  playMusicFile("/assets/medieval-theme.mp3");
+  playMusicFile("/assets/historical-theme.m4a", 5, 1);
 };
 
-/** Fiction music: Tense Future Loop (CC0, gmason @ OpenGameArt) */
+/** Fiction music: uploaded fantasy theme */
 export const playDorianConceptMusic = () => {
-  playMusicFile("/assets/scifi-theme.mp3");
+  playMusicFile("/assets/fiction-theme.mp3", 5, 1);
 };
 
 /** Historical: parchment rustle / quill scratch */

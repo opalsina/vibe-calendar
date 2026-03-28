@@ -3,6 +3,7 @@ import titanicGif from "@/assets/titanic.gif";
 import titanicIcon from "@/assets/titanic-icon.png";
 import aragornGif from "@/assets/aragorn.gif";
 import davinciGif from "@/assets/davinci.gif";
+import gokuGif from "@/assets/goku.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -287,6 +288,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "The Titanic's band famously continued playing music as the ship sank to calm passengers.",
       "The wreck was not discovered until 1985, over 73 years after it sank, at a depth of 3,800 meters.",
+    ],
+  },
+  {
+    id: "f7",
+    name: "Goku",
+    type: "character",
+    category: "fiction",
+    genre: "fantasy",
+    month: 4,
+    day: 16,
+    year: 737,
+    description:
+      "Saiyan warrior raised on Earth, protector of the universe. Known for his insatiable appetite for fighting and food, Goku has saved Earth and beyond countless times.",
+    stats: [
+      { label: "Power", value: 100 },
+      { label: "Speed", value: 95 },
+      { label: "Spirit", value: 90 },
+    ],
+    image: "/assets/goku-icon.jpg",
+    gif: gokuGif,
+    funFacts: [
+      "Goku's Saiyan name is Kakarot, given to him before he was sent to Earth as a baby.",
+      "Akira Toriyama based Goku on Sun Wukong, the Monkey King from the Chinese novel Journey to the West.",
     ],
   },
 ];

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=MedievalSharp&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -56,6 +56,51 @@
     --sidebar-border: 230 15% 20%;
     --sidebar-ring: 45 80% 60%;
   }
+
+  /* RuneScape-inspired theme for fiction mode */
+  .theme-runescape {
+    --background: 35 30% 14%;
+    --foreground: 38 45% 85%;
+
+    --card: 33 25% 20%;
+    --card-foreground: 38 45% 85%;
+
+    --popover: 33 25% 18%;
+    --popover-foreground: 38 45% 85%;
+
+    --primary: 45 70% 50%;
+    --primary-foreground: 35 30% 10%;
+
+    --secondary: 30 20% 25%;
+    --secondary-foreground: 38 40% 75%;
+
+    --muted: 30 18% 22%;
+    --muted-foreground: 35 15% 50%;
+
+    --accent: 30 55% 45%;
+    --accent-foreground: 38 45% 90%;
+
+    --border: 33 22% 30%;
+    --input: 33 22% 30%;
+    --ring: 45 70% 50%;
+
+    --fiction: 42 75% 55%;
+    --fiction-foreground: 35 30% 10%;
+
+    --card-glow: 42 75% 55%;
+
+    --stat-bar-1: 0 70% 55%;
+    --stat-bar-2: 35 85% 55%;
+    --stat-bar-3: 45 80% 55%;
+
+    --rs-stone: 220 5% 35%;
+    --rs-stone-light: 220 5% 45%;
+    --rs-stone-dark: 220 5% 22%;
+    --rs-parchment: 38 40% 78%;
+    --rs-parchment-dark: 35 35% 65%;
+    --rs-gold: 42 85% 55%;
+    --rs-gold-dark: 42 70% 35%;
+  }
 }
 
 @layer base {
@@ -69,6 +114,19 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
+  }
+
+  .theme-runescape {
+    font-family: 'MedievalSharp', cursive;
+  }
+
+  .theme-runescape h1,
+  .theme-runescape h2,
+  .theme-runescape h3,
+  .theme-runescape h4,
+  .theme-runescape h5,
+  .theme-runescape h6 {
+    font-family: 'MedievalSharp', cursive;
   }
 }
 
@@ -84,5 +142,58 @@
   .card-glow-nonfiction {
     box-shadow: 0 0 20px -5px hsl(var(--nonfiction) / 0.4),
                 0 0 60px -15px hsl(var(--nonfiction) / 0.2);
+  }
+
+  /* RuneScape stone border frame */
+  .rs-stone-frame {
+    border: 3px solid hsl(var(--rs-stone));
+    box-shadow:
+      inset 0 0 0 1px hsl(var(--rs-stone-light) / 0.3),
+      0 2px 8px hsl(var(--rs-stone-dark) / 0.5),
+      0 0 0 1px hsl(var(--rs-stone-dark));
+  }
+
+  .rs-parchment {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--rs-parchment)) 0%,
+      hsl(var(--rs-parchment-dark)) 100%
+    );
+    color: hsl(35 30% 15%);
+  }
+
+  .rs-gold-text {
+    color: hsl(var(--rs-gold));
+    text-shadow: 1px 1px 2px hsl(var(--rs-gold-dark) / 0.6);
+  }
+
+  .rs-card {
+    background: linear-gradient(
+      180deg,
+      hsl(33 25% 22%) 0%,
+      hsl(30 20% 18%) 100%
+    );
+    border: 2px solid hsl(var(--rs-stone));
+    box-shadow:
+      inset 0 1px 0 hsl(var(--rs-stone-light) / 0.2),
+      0 2px 6px hsl(0 0% 0% / 0.4);
+  }
+
+  .rs-button {
+    background: linear-gradient(
+      180deg,
+      hsl(33 20% 30%) 0%,
+      hsl(30 18% 22%) 100%
+    );
+    border: 2px solid hsl(var(--rs-stone));
+    color: hsl(var(--rs-gold));
+    text-shadow: 1px 1px 1px hsl(0 0% 0% / 0.5);
+  }
+  .rs-button:hover {
+    background: linear-gradient(
+      180deg,
+      hsl(33 20% 35%) 0%,
+      hsl(30 18% 26%) 100%
+    );
   }
 }

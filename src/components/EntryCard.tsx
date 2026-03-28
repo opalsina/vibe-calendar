@@ -5,9 +5,10 @@ import { User, Zap } from "lucide-react";
 interface EntryCardProps {
   entry: CalendarEntry;
   onClick: () => void;
+  isRunescape?: boolean;
 }
 
-const EntryCard = ({ entry, onClick }: EntryCardProps) => {
+const EntryCard = ({ entry, onClick, isRunescape }: EntryCardProps) => {
   const isFiction = entry.category === "fiction";
 
   return (
@@ -16,9 +17,11 @@ const EntryCard = ({ entry, onClick }: EntryCardProps) => {
       className={cn(
         "w-full text-left px-1.5 py-0.5 rounded text-xs truncate transition-all duration-200 flex items-center gap-1",
         "hover:scale-[1.02] cursor-pointer",
-        isFiction
-          ? "bg-fiction/15 text-fiction hover:bg-fiction/25"
-          : "bg-nonfiction/15 text-nonfiction hover:bg-nonfiction/25"
+        isRunescape
+          ? "bg-[hsl(42,75%,55%,0.15)] text-[hsl(var(--rs-gold))] hover:bg-[hsl(42,75%,55%,0.25)] border border-[hsl(var(--rs-stone)/0.4)]"
+          : (isFiction
+              ? "bg-fiction/15 text-fiction hover:bg-fiction/25"
+              : "bg-nonfiction/15 text-nonfiction hover:bg-nonfiction/25")
       )}
     >
       {entry.type === "character" ? (

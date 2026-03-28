@@ -731,9 +731,9 @@ export const calendarEntries: CalendarEntry[] = [
     description:
       "Born as Anakin Skywalker on the desert planet of Tatooine, he was believed to be the Chosen One destined to bring balance to the Force. Seduced by the dark side and manipulated by Emperor Palpatine, he became Darth Vader — the most feared Sith Lord in the galaxy. His fall and eventual redemption remain one of the greatest sagas in fiction.",
     stats: [
-      { label: "Power", value: 98 },
+      { label: "Power", value: 100 },
       { label: "Fear", value: 100 },
-      { label: "Redemption", value: 85 },
+      { label: "Redemption", value: 100 },
     ],
     gif: darthVaderGif,
     image: darthVaderThumb,

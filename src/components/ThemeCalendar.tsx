@@ -163,20 +163,28 @@ const ThemeCalendar = () => {
                 <div
                   key={`${month}-${day}`}
                   className={cn(
-                    "rounded-lg border border-border/50 bg-card/50 p-3",
+                    "rounded-lg border border-border/50 bg-card/50 p-3 flex items-center gap-3",
                     isFiction ? "border-fiction/20" : "border-nonfiction/20"
                   )}
                 >
-                  <span className={cn(
-                    "text-sm font-display font-semibold",
-                    isFiction ? "text-fiction" : "text-nonfiction"
+                  <div className="flex-1 min-w-0">
+                    <span className={cn(
+                      "text-sm font-display font-semibold",
+                      isFiction ? "text-fiction" : "text-nonfiction"
+                    )}>
+                      {MONTH_NAMES_SHORT[month - 1]} {day}
+                    </span>
+                    <div className="mt-2 flex flex-col gap-1.5">
+                      {entries.map((e) => (
+                        <EntryCard key={e.id} entry={e} onClick={() => setSelectedEntry(e)} />
+                      ))}
+                    </div>
+                  </div>
+                  <div className={cn(
+                    "w-10 h-10 rounded-full bg-secondary/60 border flex items-center justify-center shrink-0",
+                    isFiction ? "border-fiction/40" : "border-nonfiction/40"
                   )}>
-                    {MONTH_NAMES_SHORT[month - 1]} {day}
-                  </span>
-                  <div className="mt-2 flex flex-col gap-1.5">
-                    {entries.map((e) => (
-                      <EntryCard key={e.id} entry={e} onClick={() => setSelectedEntry(e)} />
-                    ))}
+                    <span className="text-[9px] text-muted-foreground">img</span>
                   </div>
                 </div>
               ))}

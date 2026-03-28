@@ -141,7 +141,7 @@ const ThemeCalendar = () => {
       {/* Themed background */}
       <div
         className={cn("fixed inset-0 z-0 pointer-events-none transition-opacity duration-500", 
-          isHistorical ? "opacity-15" : isFiction ? "opacity-10" : "opacity-12"
+          isHistorical ? "opacity-[0.06]" : isFiction ? "opacity-[0.05]" : "opacity-[0.05]"
         )}
         style={{
           backgroundImage: isHistorical

@@ -11,6 +11,7 @@ import johnCenaGif from "@/assets/john-cena.gif";
 import vangoghGif from "@/assets/vangogh.gif";
 import einsteinGif from "@/assets/einstein.gif";
 import gagarinGif from "@/assets/gagarin.gif";
+import dobbyGif from "@/assets/dobby.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -482,6 +483,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "Gagarin ejected from the capsule at 7 km altitude and parachuted to the ground separately — a fact the Soviets concealed for years.",
       "His famous words 'Poyekhali!' ('Let's go!') became one of the most iconic phrases in space exploration history.",
+    ],
+  },
+  {
+    id: "f9",
+    name: "Escape from Malfoy Manor",
+    type: "event",
+    category: "fiction",
+    genre: "fantasy",
+    month: 4,
+    day: 28,
+    year: 1998,
+    description:
+      "Harry Potter, Ron, and Hermione escape from Malfoy Manor with the help of Dobby the house-elf. Dobby sacrifices his life in the rescue, but the trio gains crucial clues about the remaining Horcruxes.",
+    stats: [
+      { label: "Drama", value: 98 },
+      { label: "Impact", value: 95 },
+      { label: "Scale", value: 75 },
+    ],
+    image: "/assets/dobby-icon.jpg",
+    gif: dobbyGif,
+    funFacts: [
+      "Dobby's last words — 'Such a beautiful place, to be with friends' — became one of the most emotional moments in the entire series.",
+      "J.K. Rowling has said she cried while writing Dobby's death scene.",
     ],
   },
 ];

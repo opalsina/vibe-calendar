@@ -69,8 +69,7 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const isFiction = entry.category === "fiction";
-  const isDnD = isFiction; // fiction & scifi get D&D style
+  const isDnD = isFiction;
 
   // Style tokens
   const accentTextClass = isDnD ? "dnd-accent-text" : "rs-teal-text";

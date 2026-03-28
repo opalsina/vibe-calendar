@@ -44,24 +44,17 @@ const generateIcs = (entry: CalendarEntry): string => {
 const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   const [copied, setCopied] = useState(false);
 
-  const handleAddToCalendar = async () => {
+  const handleAddToCalendar = () => {
     const icsContent = generateIcs(entry);
     const blob = new Blob([icsContent], { type: "text/calendar" });
     const url = URL.createObjectURL(blob);
-
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback: download the file directly
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${entry.name.replace(/\s+/g, "_")}.ics`;
-      a.click();
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${entry.name.replace(/\s+/g, "_")}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
   return (
     <div

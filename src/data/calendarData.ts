@@ -7,6 +7,7 @@ import gokuGif from "@/assets/goku.gif";
 import batmanGif from "@/assets/batman.gif";
 import chernobylGif from "@/assets/chernobyl.gif";
 import simoHayhaGif from "@/assets/simo-hayha.gif";
+import johnCenaGif from "@/assets/john-cena.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -383,6 +384,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "Häyhä used iron sights instead of a telescopic sight to present a smaller target and avoid lens glare.",
       "He survived being shot in the jaw by an explosive bullet and lived to the age of 96.",
+    ],
+  },
+  {
+    id: "nf9",
+    name: "John Cena",
+    type: "character",
+    category: "nonfiction",
+    genre: "history",
+    month: 4,
+    day: 23,
+    year: 1977,
+    description:
+      "American professional wrestler, actor, and television presenter. A 16-time world champion in WWE, he is widely regarded as one of the greatest professional wrestlers of all time.",
+    stats: [
+      { label: "Strength", value: 95 },
+      { label: "Charisma", value: 98 },
+      { label: "Legacy", value: 92 },
+    ],
+    image: "/assets/john-cena-icon.jpg",
+    gif: johnCenaGif,
+    funFacts: [
+      "John Cena holds the record for granting the most wishes for the Make-A-Wish Foundation — over 650.",
+      "His catchphrase 'You can't see me' became one of the most iconic memes in internet history.",
     ],
   },
 ];

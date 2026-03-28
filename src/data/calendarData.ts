@@ -11,6 +11,7 @@ export interface CalendarEntry {
   description: string;
   stats: { label: string; value: number }[];
   image?: string;
+  gif?: string;
   funFacts?: string[];
 }
 
@@ -119,8 +120,8 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Combat", value: 85 },
       { label: "Charisma", value: 78 },
     ],
-    gif: true,
     image: "/assets/luke-skywalker.png",
+    gif: "/src/assets/luke-skywalker.gif",
     funFacts: [
       "Mark Hamill originally auditioned for the role of Han Solo, not Luke.",
       "Luke's original surname in early drafts was 'Starkiller'.",

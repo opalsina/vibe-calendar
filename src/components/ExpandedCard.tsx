@@ -128,7 +128,8 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
       className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-background/80 backdrop-blur-sm"
       onClick={onClose}
     >
-      <div
+        <div
+          ref={cardRef}
         onClick={(e) => e.stopPropagation()}
         className={cn(
           "relative w-full max-h-[90vh] md:max-w-lg rounded-t-xl md:rounded-xl overflow-y-auto animate-fade-in",

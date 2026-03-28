@@ -100,6 +100,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Impact", value: 88 },
       { label: "Drama", value: 99 },
     ],
+    pixelArtType: "helmsdeep",
     funFacts: [
       "In the books, the battle lasted an entire night from dusk until dawn.",
       "Peter Jackson's film version took four months of night shoots to complete.",

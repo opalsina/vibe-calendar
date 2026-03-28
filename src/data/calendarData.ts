@@ -617,7 +617,7 @@ export const calendarEntries: CalendarEntry[] = [
     category: "fiction",
     genre: "scifi",
     month: 3,
-    day: 15,
+    day: 16,
     year: 2014,
     description:
       "After the murder of his puppy — a final gift from his late wife — retired hitman John Wick returns to the criminal underworld. His path of vengeance takes him from New York to Rome, breaking the sacred rules of the Continental and igniting a war with the High Table.",

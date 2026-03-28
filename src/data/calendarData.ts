@@ -33,6 +33,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "fantasy",
     month: 3,
     day: 1,
+    year: 2931,
     description:
       "Heir of Isildur, King of Gondor and Arnor. Raised in Rivendell under the name Estel, he led the Fellowship and reclaimed his birthright.",
     stats: [
@@ -53,6 +54,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "fantasy",
     month: 1,
     day: 6,
+    year: 1854,
     description:
       "The world's only consulting detective. Residing at 221B Baker Street, his powers of deduction are unmatched in all of London.",
     stats: [
@@ -73,6 +75,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "fantasy",
     month: 3,
     day: 3,
+    year: 3019,
     description:
       "The desperate defense of the Hornburg against Saruman's army of Uruk-hai. A turning point in the War of the Ring.",
     stats: [
@@ -93,6 +96,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "fantasy",
     month: 1,
     day: 15,
+    year: 1000,
     description:
       "Wizard of the Istari order, bearer of Narya. Known as Mithrandir to the Elves and the Grey Pilgrim to Men.",
     stats: [
@@ -113,6 +117,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "fantasy",
     month: 6,
     day: 12,
+    year: 299,
     description:
       "A massacre orchestrated by Walder Frey during the wedding feast of Edmure Tully. One of the most shocking betrayals in Westeros.",
     stats: [
@@ -133,6 +138,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "scifi",
     month: 5,
     day: 4,
+    year: 19,
     description:
       "A Jedi Knight from Tatooine who played a pivotal role in the fall of the Galactic Empire. Son of Anakin Skywalker, trained by Obi-Wan Kenobi and Yoda.",
     stats: [
@@ -157,7 +163,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "history",
     month: 4,
     day: 15,
-    description:
+    year: 1452,
       "Renaissance polymath — painter, sculptor, architect, inventor, and scientist. Creator of the Mona Lisa and The Last Supper.",
     stats: [
       { label: "Genius", value: 99 },
@@ -177,6 +183,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "history",
     month: 7,
     day: 20,
+    year: 1969,
     description:
       "Apollo 11 landed on the Moon on July 20, 1969. Neil Armstrong became the first human to walk on the lunar surface.",
     stats: [
@@ -197,6 +204,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "history",
     month: 7,
     day: 10,
+    year: 1856,
     description:
       "Serbian-American inventor and electrical engineer. Pioneer of alternating current and visionary of wireless energy transmission.",
     stats: [
@@ -217,6 +225,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "history",
     month: 1,
     day: 1,
+    year: -69,
     description:
       "Last active ruler of the Ptolemaic Kingdom of Egypt. A diplomat, naval commander, linguist, and one of history's most iconic leaders.",
     stats: [
@@ -237,6 +246,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "history",
     month: 5,
     day: 29,
+    year: 1453,
     description:
       "The capture of the Byzantine capital by the Ottoman Empire in 1453, marking the end of the Roman Empire and reshaping the world.",
     stats: [
@@ -257,7 +267,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "history",
     month: 4,
     day: 15,
-    description:
+    year: 1912,
       "RMS Titanic struck an iceberg on April 14, 1912 and sank in the early hours of April 15. Over 1,500 of the 2,224 passengers and crew perished, making it one of the deadliest maritime disasters in history.",
     stats: [
       { label: "Scale", value: 92 },

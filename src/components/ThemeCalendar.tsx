@@ -32,7 +32,7 @@ const ThemeCalendar = () => {
   const [selectedEntry, setSelectedEntry] = useState<CalendarEntry | null>(null);
 
   const filteredEntries = useMemo(
-    () => calendarEntries.filter((e) => e.category === category),
+    () => category === "both" ? calendarEntries : calendarEntries.filter((e) => e.category === category),
     [category]
   );
 

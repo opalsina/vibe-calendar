@@ -32,6 +32,17 @@ const CategoryToggle = ({ value, onChange }: CategoryToggleProps) => {
       >
         Historical
       </button>
+      <button
+        onClick={() => onChange("both")}
+        className={cn(
+          "px-4 py-1.5 rounded-md text-sm font-display tracking-wider transition-all duration-200",
+          value === "both"
+            ? "bg-accent text-accent-foreground shadow-md"
+            : "text-muted-foreground hover:text-foreground"
+        )}
+      >
+        Both
+      </button>
     </div>
   );
 };

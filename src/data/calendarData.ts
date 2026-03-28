@@ -1,5 +1,5 @@
 export type EntryType = "character" | "event";
-export type Category = "fiction" | "nonfiction";
+export type Category = "fiction" | "nonfiction" | "both";
 
 export interface CalendarEntry {
   id: string;

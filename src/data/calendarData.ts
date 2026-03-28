@@ -211,6 +211,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Impact", value: 99 },
       { label: "Legacy", value: 97 },
     ],
+    pixelArtType: "astronaut",
     funFacts: [
       "Armstrong's first step was with his left foot.",
       "The Apollo 11 computer had less processing power than a modern calculator.",

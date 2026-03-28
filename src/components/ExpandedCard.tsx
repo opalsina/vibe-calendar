@@ -57,9 +57,21 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
-  const isNonfiction = entry.category === "nonfiction";
-  const accentTextClass = isNonfiction ? "rs-teal-text" : "rs-gold-text";
-  const accentColor = isNonfiction ? "--rs-teal" : "--rs-gold";
+
+  const isFiction = entry.category === "fiction";
+  const isDnD = isFiction; // fiction & scifi get D&D style
+
+  // Style tokens
+  const accentTextClass = isDnD ? "dnd-accent-text" : "rs-teal-text";
+  const cardClass = isDnD ? "dnd-card dnd-stone-frame" : "rs-card rs-stone-frame";
+  const buttonClass = isDnD ? "dnd-button" : "rs-button";
+  const closeButtonBg = isDnD
+    ? "bg-[hsl(260,25%,22%)] border-[hsl(260,35%,35%)] text-[hsl(45,90%,65%)] hover:bg-[hsl(260,25%,30%)]"
+    : "bg-[hsl(30,18%,22%)] border-[hsl(var(--rs-stone))] text-[hsl(var(--rs-gold))] hover:bg-[hsl(30,18%,28%)]";
+  const imageBg = isDnD
+    ? "bg-[hsl(240,15%,12%)] border-[hsl(260,35%,30%)]"
+    : "bg-[hsl(30,18%,16%)] border-[hsl(var(--rs-stone))]";
+  const bulletColor = isDnD ? "bg-[hsl(45,90%,65%/0.6)]" : "bg-[hsl(var(--rs-teal)/0.6)]";
 
   return (
     <div
@@ -68,11 +80,14 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-h-[90vh] md:max-w-lg rounded-t-xl md:rounded-xl overflow-y-auto animate-fade-in rs-card rs-stone-frame"
+        className={cn(
+          "relative w-full max-h-[90vh] md:max-w-lg rounded-t-xl md:rounded-xl overflow-y-auto animate-fade-in",
+          cardClass
+        )}
       >
         {/* Image + Stats side by side */}
         <div className="flex gap-3 p-4">
-          <div className="w-1/2 aspect-square rounded-lg flex items-center justify-center shrink-0 bg-[hsl(30,18%,16%)] border border-[hsl(var(--rs-stone))]">
+          <div className={cn("w-1/2 aspect-square rounded-lg flex items-center justify-center shrink-0 border", imageBg)}>
             {entry.gif ? (
               <img src={entry.gif} alt={entry.name} className="h-full w-full object-contain rounded-lg" />
             ) : entry.image ? (
@@ -96,7 +111,7 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 p-1.5 rounded-full transition-colors bg-[hsl(30,18%,22%)] border border-[hsl(var(--rs-stone))] text-[hsl(var(--rs-gold))] hover:bg-[hsl(30,18%,28%)]"
+          className={cn("absolute top-3 right-3 p-1.5 rounded-full transition-colors border", closeButtonBg)}
         >
           <X className="w-4 h-4" />
         </button>
@@ -130,7 +145,7 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
               <ul className="space-y-1.5">
                 {entry.funFacts.map((fact, i) => (
                   <li key={i} className="text-sm text-foreground/70 font-body leading-relaxed flex gap-2">
-                    <span className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 bg-[hsl(var(${accentColor})/0.6)]`} />
+                    <span className={cn("mt-1.5 w-1.5 h-1.5 rounded-full shrink-0", bulletColor)} />
                     {fact}
                   </li>
                 ))}
@@ -140,7 +155,8 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
 
           <button
             className={cn(
-              "flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-display tracking-wide transition-all duration-200 w-full md:w-auto justify-center md:justify-start rs-button",
+              "flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-display tracking-wide transition-all duration-200 w-full md:w-auto justify-center md:justify-start",
+              buttonClass,
               copied && "opacity-80"
             )}
             onClick={handleAddToCalendar}

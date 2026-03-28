@@ -29,7 +29,9 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
           "w-full h-36 md:h-48 flex items-center justify-center shrink-0",
           isFiction ? "bg-fiction/10" : "bg-nonfiction/10"
         )}>
-          {entry.image ? (
+          {entry.gif ? (
+            <img src={entry.gif} alt={entry.name} className="h-full object-contain" />
+          ) : entry.image ? (
             <img src={entry.image} alt={entry.name} className="h-full object-contain" />
           ) : (
             <div className="flex flex-col items-center gap-2 text-muted-foreground">

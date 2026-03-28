@@ -7,6 +7,12 @@ import CategoryToggle from "@/components/CategoryToggle";
 import EntryCard from "@/components/EntryCard";
 import ExpandedCard from "@/components/ExpandedCard";
 import PixelArtAvatar from "@/components/PixelArtAvatar";
+import HandDrawnCircle from "@/components/HandDrawnCircle";
+
+const today = new Date();
+const TODAY_DAY = today.getDate();
+const TODAY_MONTH = today.getMonth();
+const TODAY_YEAR = today.getFullYear();
 
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",

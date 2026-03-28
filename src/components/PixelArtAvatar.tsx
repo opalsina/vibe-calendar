@@ -91,8 +91,57 @@ const MysterySVG = () => (
   </svg>
 );
 
+const SherlockSVG = () => (
+  <svg width="100%" height="100%" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" style={{ imageRendering: "pixelated" }}>
+    <defs>
+      <g id="sherlock_torso">
+        <rect x="6" y="3.5" width="4" height="3" fill="#d4a373" />
+        <rect x="6.5" y="4.5" width="1" height="1" fill="#2d3436" />
+        <rect x="8.5" y="4.5" width="1" height="1" fill="#2d3436" />
+        <rect x="9.5" y="6" width="1" height="0.5" fill="#533927" />
+        <rect x="10.5" y="5.5" width="0.5" height="1" fill="#533927" />
+        <rect x="5" y="2" width="6" height="2" fill="#8d6e63" />
+        <rect x="4.5" y="3.5" width="7" height="0.5" fill="#8d6e63" />
+        <rect x="7.5" y="1.5" width="1" height="1" fill="#5d4037" />
+        <rect x="4" y="7.5" width="8" height="4" fill="#a1887f" />
+        <rect x="5" y="8" width="6" height="3" fill="#8d6e63" opacity="0.4" />
+        <rect x="3" y="7.5" width="1" height="2" fill="#a1887f" />
+        <rect x="12" y="7.5" width="1" height="2" fill="#a1887f" />
+        <rect x="7.5" y="7.5" width="1" height="4" fill="#5d4037" opacity="0.3" />
+      </g>
+      <g id="sherlock_set_a">
+        <rect x="2" y="9" width="1.5" height="0.5" fill="#5d4037" />
+        <circle cx="1.5" cy="8.5" r="1.2" fill="#bdc3c7" stroke="#2d3436" strokeWidth="0.3" />
+        <rect x="3" y="9.5" width="1.2" height="2" fill="#a1887f" />
+        <rect x="5.5" y="11.5" width="2" height="3" fill="#2d3436" />
+        <rect x="5.5" y="14.5" width="2" height="0.5" fill="black" />
+      </g>
+      <g id="sherlock_set_b">
+        <rect x="11.8" y="9.5" width="1.2" height="2.5" fill="#a1887f" />
+        <rect x="11.8" y="11.5" width="1.2" height="0.5" fill="#d4a373" />
+        <rect x="8.5" y="11.5" width="2" height="3" fill="#2d3436" />
+        <rect x="8.5" y="14.5" width="2" height="0.5" fill="black" />
+      </g>
+    </defs>
+    <rect x="4" y="15" width="8" height="0.5" fill="black" opacity="0.1" />
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -1; 0 0" dur="0.6s" repeatCount="indefinite" />
+      <use href="#sherlock_set_a" />
+    </g>
+    <g transform="translate(0, -1)">
+      <animateTransform attributeName="transform" type="translate" values="0 -1; 0 0; 0 -1" dur="0.6s" repeatCount="indefinite" />
+      <use href="#sherlock_set_b" />
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 0.2; 0 0" dur="0.3s" repeatCount="indefinite" />
+      <use href="#sherlock_torso" />
+    </g>
+  </svg>
+);
+
 const characterMap: Record<string, () => JSX.Element> = {
   gandalf: GandalfSVG,
+  sherlock: SherlockSVG,
 };
 
 const PixelArtAvatar = ({ characterType, size = 128, className = "" }: PixelArtAvatarProps) => {

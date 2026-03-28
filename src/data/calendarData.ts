@@ -75,6 +75,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Combat", value: 62 },
       { label: "Social", value: 35 },
     ],
+    pixelArtType: "sherlock",
     funFacts: [
       "Conan Doyle killed off Holmes in 1893 but public outcry forced him to bring the detective back.",
       "Holmes is the most portrayed literary character in film and TV history.",

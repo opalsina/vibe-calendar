@@ -4,7 +4,7 @@ import { X, CalendarPlus, User, Zap, Sparkles, Check } from "lucide-react";
 import { useState, useEffect } from "react";
 import StatBar from "./StatBar";
 import PixelArtAvatar from "./PixelArtAvatar";
-import { playParchmentSfx, playMagicShimmerSfx, playQuillScratchSfx, playSwordClangSfx } from "@/lib/sfx";
+import { playParchmentSfx, playMagicShimmerSfx, playQuillScratchSfx, playSwordClangSfx, playGoldenBrownMusic, playDorianConceptMusic, stopMusic } from "@/lib/sfx";
 
 interface ExpandedCardProps {
   entry: CalendarEntry;
@@ -47,13 +47,16 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   const [copied, setCopied] = useState(false);
   const isFiction = entry.category === "fiction";
 
-  // Play open SFX
+  // Play open SFX + music
   useEffect(() => {
     if (isFiction) {
       playMagicShimmerSfx();
+      playDorianConceptMusic(5);
     } else {
       playParchmentSfx();
+      playGoldenBrownMusic(5);
     }
+    return () => stopMusic(0.5);
   }, []);
 
   const handleAddToCalendar = () => {

@@ -1,16 +1,20 @@
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
 
+export type Genre = "fantasy" | "scifi" | "history";
+
 export interface CalendarEntry {
   id: string;
   name: string;
   type: EntryType;
   category: Category;
+  genre: Genre;
   month: number; // 1-12
   day: number;
   description: string;
   stats: { label: string; value: number }[];
   image?: string;
+  gif?: string;
   funFacts?: string[];
 }
 

@@ -179,6 +179,8 @@ export const calendarEntries: CalendarEntry[] = [
       "Da Vinci wrote his notes in mirror script — right to left — possibly to keep them secret.",
       "He designed a rudimentary helicopter and tank over 400 years before they were built.",
     ],
+    image: "/assets/davinci-icon.jpg",
+    gif: davinciGif,
   },
   {
     id: "nf2",

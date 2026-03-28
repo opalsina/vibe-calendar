@@ -68,7 +68,7 @@ export const playGoldenBrownMusic = () => {
 
 /** Fiction music: uploaded fantasy theme */
 export const playDorianConceptMusic = () => {
-  playMusicFile("/assets/fiction-theme.mp3", 5, 1);
+  playMusicFile("/assets/fiction-theme.m4a", 5, 1);
 };
 
 /** Historical: parchment rustle / quill scratch */

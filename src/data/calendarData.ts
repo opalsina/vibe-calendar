@@ -7,6 +7,7 @@ export interface CalendarEntry {
   name: string;
   type: EntryType;
   category: Category;
+  genre: Genre;
   month: number; // 1-12
   day: number;
   description: string;

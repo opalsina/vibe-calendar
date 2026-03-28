@@ -55,7 +55,11 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
             </span>
             <h2 className="text-xl md:text-2xl font-display mt-1 rs-gold-text">{entry.name}</h2>
             <p className="text-sm text-muted-foreground font-body">
-              {new Date(2024, entry.month - 1, entry.day).toLocaleDateString("en-US", { month: "long", day: "numeric" })}
+              {new Date(2024, entry.month - 1, entry.day).toLocaleDateString("en-US", { month: "long", day: "numeric" })}, {entry.year}{entry.year < 0 ? " BC" : ""} — {(() => {
+                const now = new Date();
+                const yearsAgo = now.getFullYear() - entry.year;
+                return `${Math.abs(yearsAgo)} years ago`;
+              })()}
             </p>
           </div>
 

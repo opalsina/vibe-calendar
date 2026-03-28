@@ -1,6 +1,7 @@
 import lukeCardviewGif from "@/assets/luke-cardview.gif";
 import titanicGif from "@/assets/titanic.gif";
 import titanicIcon from "@/assets/titanic-icon.png";
+import aragornGif from "@/assets/aragorn.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -41,6 +42,8 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Wisdom", value: 75 },
       { label: "Charisma", value: 82 },
     ],
+    image: aragornGif,
+    gif: aragornGif,
     funFacts: [
       "His true name, Elessar, means 'Elfstone' in Quenya.",
       "He wandered Middle-earth for decades under the alias 'Strider' before claiming his throne.",

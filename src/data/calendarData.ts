@@ -164,6 +164,7 @@ export const calendarEntries: CalendarEntry[] = [
     month: 4,
     day: 15,
     year: 1452,
+    description:
       "Renaissance polymath — painter, sculptor, architect, inventor, and scientist. Creator of the Mona Lisa and The Last Supper.",
     stats: [
       { label: "Genius", value: 99 },
@@ -268,6 +269,7 @@ export const calendarEntries: CalendarEntry[] = [
     month: 4,
     day: 15,
     year: 1912,
+    description:
       "RMS Titanic struck an iceberg on April 14, 1912 and sank in the early hours of April 15. Over 1,500 of the 2,224 passengers and crew perished, making it one of the deadliest maritime disasters in history.",
     stats: [
       { label: "Scale", value: 92 },

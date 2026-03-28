@@ -252,7 +252,7 @@ const ThemeCalendar = () => {
               className="grid grid-cols-7 gap-1"
             >
               {Array.from({ length: firstDayOfWeek }).map((_, i) => (
-                <div key={`empty-${i}`} className="min-h-[100px] rounded-lg bg-[hsl(30,18%,16%/0.6)] border border-[hsl(var(--rs-stone)/0.2)] calendar-cell calendar-cell-empty backdrop-blur-sm" />
+                <div key={`empty-${i}`} className={cn("min-h-[100px] rounded-lg bg-[hsl(30,18%,16%/0.6)] border border-[hsl(var(--rs-stone)/0.2)] calendar-cell calendar-cell-empty backdrop-blur-sm", isFiction && "fiction-ragged")} />
               ))}
               {Array.from({ length: daysInMonth }).map((_, i) => {
                 const day = i + 1;
@@ -261,7 +261,7 @@ const ThemeCalendar = () => {
                 const events = entries.filter((e) => e.type === "event");
                 const hasLegendary = entries.some(e => e.legendary);
                 return (
-                  <div
+                   <div
                     key={day}
                     className={cn(
                       "min-h-[100px] rounded-lg p-1.5 border calendar-cell",
@@ -270,7 +270,8 @@ const ThemeCalendar = () => {
                             "border-[hsl(var(--rs-gold)/0.3)] bg-[hsl(33,25%,22%/0.7)] calendar-cell-active",
                             hasLegendary && "legendary-shimmer"
                           )
-                        : "border-[hsl(var(--rs-stone)/0.3)] bg-[hsl(33,22%,18%/0.5)] calendar-cell-empty"
+                        : "border-[hsl(var(--rs-stone)/0.3)] bg-[hsl(33,22%,18%/0.5)] calendar-cell-empty",
+                      isFiction && "fiction-ragged"
                     )}
                   >
                     <span className={cn(

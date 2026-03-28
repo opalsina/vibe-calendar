@@ -80,11 +80,25 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   const handleShare = async () => {
     if (!cardRef.current) return;
     try {
-      const canvas = await html2canvas(cardRef.current, {
+      // Temporarily remove scroll constraints so html2canvas captures full content
+      const el = cardRef.current;
+      const prevMaxHeight = el.style.maxHeight;
+      const prevOverflow = el.style.overflow;
+      el.style.maxHeight = "none";
+      el.style.overflow = "visible";
+
+      const canvas = await html2canvas(el, {
         backgroundColor: null,
         useCORS: true,
         scale: 2,
+        scrollY: 0,
+        windowHeight: el.scrollHeight,
       });
+
+      // Restore original styles
+      el.style.maxHeight = prevMaxHeight;
+      el.style.overflow = prevOverflow;
+
       canvas.toBlob(async (blob) => {
         if (!blob) return;
         try {
@@ -92,7 +106,6 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
             new ClipboardItem({ "image/png": blob }),
           ]);
         } catch {
-          // Fallback: download the image
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;

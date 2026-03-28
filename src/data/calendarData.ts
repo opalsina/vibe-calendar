@@ -41,6 +41,7 @@ export interface CalendarEntry {
   gif?: string;
   pixelArtType?: string;
   funFacts?: string[];
+  legendary?: boolean;
 }
 
 export const calendarEntries: CalendarEntry[] = [

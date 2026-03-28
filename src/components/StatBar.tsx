@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 
 interface StatBarProps {
   label: string;
@@ -23,16 +24,20 @@ const StatBar = ({ label, value, colorIndex }: StatBarProps) => {
         colors.border,
         colors.track
       )}>
-        <div
-          className={cn(
-            "h-full transition-all duration-700 rounded-sm",
-            colors.fill
-          )}
-          style={{ width: `${value}%` }}
+        <motion.div
+          className={cn("h-full rounded-sm", colors.fill)}
+          initial={{ width: 0 }}
+          animate={{ width: `${value}%` }}
+          transition={{ duration: 0.8, delay: colorIndex * 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
         />
-        <span className="absolute inset-0 flex items-center justify-end pr-1.5 text-[9px] font-display text-foreground/60">
+        <motion.span
+          className="absolute inset-0 flex items-center justify-end pr-1.5 text-[9px] font-display text-foreground/60"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3, delay: 0.6 + colorIndex * 0.15 }}
+        >
           {value}
-        </span>
+        </motion.span>
       </div>
     </div>
   );

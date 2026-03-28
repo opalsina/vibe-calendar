@@ -10,6 +10,7 @@ import simoHayhaGif from "@/assets/simo-hayha.gif";
 import johnCenaGif from "@/assets/john-cena.gif";
 import vangoghGif from "@/assets/vangogh.gif";
 import einsteinGif from "@/assets/einstein.gif";
+import gagarinGif from "@/assets/gagarin.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -457,6 +458,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "Einstein's brain was removed during his autopsy and studied for decades — it had an unusually large parietal lobe.",
       "He renounced his German citizenship at age 17 to avoid military service and was stateless for five years.",
+    ],
+  },
+  {
+    id: "nf12",
+    name: "Yuri Gagarin — First Human in Space",
+    type: "event",
+    category: "nonfiction",
+    genre: "history",
+    month: 4,
+    day: 12,
+    year: 1961,
+    description:
+      "Soviet cosmonaut Yuri Gagarin became the first human to journey into outer space on April 12, 1961, completing one orbit of Earth aboard the Vostok 1 spacecraft in 108 minutes.",
+    stats: [
+      { label: "Scale", value: 100 },
+      { label: "Impact", value: 99 },
+      { label: "Legacy", value: 98 },
+    ],
+    image: "/assets/gagarin-icon.jpg",
+    gif: gagarinGif,
+    funFacts: [
+      "Gagarin ejected from the capsule at 7 km altitude and parachuted to the ground separately — a fact the Soviets concealed for years.",
+      "His famous words 'Poyekhali!' ('Let's go!') became one of the most iconic phrases in space exploration history.",
     ],
   },
 ];

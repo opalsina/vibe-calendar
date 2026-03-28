@@ -21,6 +21,8 @@ import juliusCaesarGif from "@/assets/julius-caesar.gif";
 import juliusCaesarThumb from "@/assets/julius-caesar-thumb.jpg";
 import kratosGif from "@/assets/kratos.gif";
 import steveJobsGif from "@/assets/steve-jobs.gif";
+import darthVaderGif from "@/assets/darth-vader.gif";
+import darthVaderThumb from "@/assets/darth-vader-thumb.jpg";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -714,6 +716,31 @@ export const calendarEntries: CalendarEntry[] = [
       "Ronald Wayne, the third co-founder, sold his 10% stake just 12 days later for $800. That share would be worth over $300 billion today.",
       "The Apple I was priced at $666.66 because Wozniak liked repeating digits — not for any sinister reason.",
       "Jobs and Wozniak funded their first batch of Apple I computers by selling Jobs' VW van and Wozniak's HP scientific calculator.",
+    ],
+  },
+  {
+    id: "f-darthvader",
+    name: "Darth Vader",
+    type: "character",
+    category: "fiction",
+    genre: "sci-fi",
+    month: 4,
+    day: 25,
+    year: 1977,
+    description:
+      "Born as Anakin Skywalker on the desert planet of Tatooine, he was believed to be the Chosen One destined to bring balance to the Force. Seduced by the dark side and manipulated by Emperor Palpatine, he became Darth Vader — the most feared Sith Lord in the galaxy. His fall and eventual redemption remain one of the greatest sagas in fiction.",
+    stats: [
+      { label: "Power", value: 98 },
+      { label: "Fear", value: 100 },
+      { label: "Redemption", value: 85 },
+    ],
+    gif: darthVaderGif,
+    image: darthVaderThumb,
+    legendary: true,
+    funFacts: [
+      "Darth Vader's iconic breathing sound was created by recording a scuba regulator.",
+      "David Prowse, who wore the Vader suit, didn't know his lines would be dubbed over by James Earl Jones until the film premiered.",
+      "The famous 'I am your father' line was kept secret — even Mark Hamill was only told moments before filming the scene.",
     ],
   },
 ];

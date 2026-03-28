@@ -258,13 +258,13 @@ const ThemeCalendar = () => {
                         }
                       }}
                       className={cn(
-                        "aspect-square rounded-md border border-border/30 bg-card/40 flex flex-col items-center justify-center gap-0.5 transition-colors",
+                        "aspect-square rounded-md border border-border/30 bg-card/40 relative p-1 transition-colors",
                         hasEntries && (isFiction ? "border-fiction/30" : "border-nonfiction/30"),
                         hasEntries && "active:bg-card/80"
                       )}
                     >
                       <span className={cn(
-                        "text-[11px] font-display leading-none",
+                        "text-[10px] font-display leading-none absolute top-1 left-1",
                         hasEntries
                           ? (isFiction ? "text-fiction" : "text-nonfiction")
                           : "text-muted-foreground"
@@ -272,22 +272,19 @@ const ThemeCalendar = () => {
                         {day}
                       </span>
                       {hasEntries && (
-                        <div className="flex gap-0.5">
-                          {entries.map((e) => (
-                            <span
-                              key={e.id}
-                              onClick={(ev) => {
-                                ev.stopPropagation();
-                                setSelectedEntry(e);
-                              }}
-                              className={cn(
-                                "w-1.5 h-1.5 rounded-full cursor-pointer",
-                                e.type === "character"
-                                  ? (isFiction ? "bg-fiction" : "bg-nonfiction")
-                                  : (isFiction ? "bg-fiction/50" : "bg-nonfiction/50")
-                              )}
-                            />
-                          ))}
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div
+                            onClick={(ev) => {
+                              ev.stopPropagation();
+                              if (entries.length === 1) setSelectedEntry(entries[0]);
+                            }}
+                            className={cn(
+                              "w-6 h-6 rounded-full bg-secondary/60 border flex items-center justify-center cursor-pointer",
+                              isFiction ? "border-fiction/40" : "border-nonfiction/40"
+                            )}
+                          >
+                            <span className="text-[8px] text-muted-foreground">img</span>
+                          </div>
                         </div>
                       )}
                     </button>

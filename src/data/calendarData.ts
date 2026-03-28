@@ -18,6 +18,7 @@ import mehrunesDagonGif from "@/assets/mehrunes-dagon.gif";
 import stalinGif from "@/assets/stalin.gif";
 import johnWickGif from "@/assets/john-wick.gif";
 import juliusCaesarGif from "@/assets/julius-caesar.gif";
+import kratosGif from "@/assets/kratos.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -656,6 +657,30 @@ export const calendarEntries: CalendarEntry[] = [
       "Caesar was stabbed 23 times, but a physician later determined only one wound was fatal.",
       "Shakespeare's famous line 'Et tu, Brute?' was likely never actually spoken — the historical account suggests Caesar said nothing, or possibly spoke in Greek.",
       "The assassination backfired politically: rather than restoring the Republic, it triggered civil wars that led to Augustus becoming the first Roman Emperor.",
+    ],
+  },
+  {
+    id: "f13",
+    name: "Kratos — God of War",
+    type: "character",
+    category: "fiction",
+    genre: "fantasy",
+    month: 3,
+    day: 22,
+    year: 2005,
+    description:
+      "On this day the original God of War was released, introducing Kratos — a Spartan warrior bound by a blood oath to Ares. His brutal quest for vengeance against the Greek gods became one of gaming's most iconic stories, later evolving into a tale of fatherhood and redemption in Norse mythology.",
+    stats: [
+      { label: "Combat", value: 100 },
+      { label: "Drama", value: 88 },
+      { label: "Impact", value: 95 },
+    ],
+    image: "/assets/kratos-icon.jpg",
+    gif: kratosGif,
+    funFacts: [
+      "Kratos' signature Blades of Chaos were inspired by the concept of weapons that could never be discarded — they are literally chained to his arms as a reminder of his servitude.",
+      "The 2018 soft reboot shifted the setting from Greek to Norse mythology and introduced Kratos' son Atreus, transforming the series from pure action to an emotional father-son journey.",
+      "Kratos has killed more gods than any other video game character in history, including Zeus, Poseidon, Hades, Baldur, and Thor.",
     ],
   },
 ];

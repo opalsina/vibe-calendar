@@ -16,6 +16,7 @@ import katnissGif from "@/assets/katniss.gif";
 import elizabethGif from "@/assets/elizabeth.gif";
 import mehrunesDagonGif from "@/assets/mehrunes-dagon.gif";
 import stalinGif from "@/assets/stalin.gif";
+import johnWickGif from "@/assets/john-wick.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";

@@ -201,17 +201,30 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
             </div>
           )}
 
-          <button
-            className={cn(
-              "flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-display tracking-wide transition-all duration-200 w-full md:w-auto justify-center md:justify-start",
-              buttonClass,
-              copied && "opacity-80"
-            )}
-            onClick={handleAddToCalendar}
-          >
-            {copied ? <Check className="w-4 h-4" /> : <CalendarPlus className="w-4 h-4" />}
-            {copied ? "Downloaded!" : "Add to Calendar"}
-          </button>
+          <div className="flex gap-2">
+            <button
+              className={cn(
+                "flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-display tracking-wide transition-all duration-200 flex-1 md:flex-none justify-center md:justify-start",
+                buttonClass,
+                copied && "opacity-80"
+              )}
+              onClick={handleAddToCalendar}
+            >
+              {copied ? <Check className="w-4 h-4" /> : <CalendarPlus className="w-4 h-4" />}
+              {copied ? "Downloaded!" : "Add to Calendar"}
+            </button>
+            <button
+              className={cn(
+                "flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-display tracking-wide transition-all duration-200 flex-1 md:flex-none justify-center md:justify-start",
+                buttonClass,
+                shared && "opacity-80"
+              )}
+              onClick={handleShare}
+            >
+              {shared ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
+              {shared ? "Copied!" : "Share"}
+            </button>
+          </div>
         </div>
       </div>
     </div>

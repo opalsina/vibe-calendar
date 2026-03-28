@@ -47,13 +47,16 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   const [copied, setCopied] = useState(false);
   const isFiction = entry.category === "fiction";
 
-  // Play open SFX
+  // Play open SFX + music
   useEffect(() => {
     if (isFiction) {
       playMagicShimmerSfx();
+      playDorianConceptMusic(5);
     } else {
       playParchmentSfx();
+      playGoldenBrownMusic(5);
     }
+    return () => stopMusic(0.5);
   }, []);
 
   const handleAddToCalendar = () => {

@@ -139,9 +139,68 @@ const SherlockSVG = () => (
   </svg>
 );
 
+const CleopatraSVG = () => (
+  <svg width="100%" height="100%" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" style={{ imageRendering: "pixelated" }}>
+    <defs>
+      <g id="cleopatra_torso">
+        <rect x="6" y="3.5" width="4" height="3" fill="#e0ac69" />
+        <rect x="6.5" y="4.5" width="1" height="1" fill="#2d3436" />
+        <rect x="8.5" y="4.5" width="1" height="1" fill="#2d3436" />
+        <rect x="6.5" y="5.5" width="1" height="0.3" fill="black" opacity="0.6" />
+        <rect x="8.5" y="5.5" width="1" height="0.3" fill="black" opacity="0.6" />
+        <rect x="7" y="6" width="2" height="0.3" fill="#bc8a5f" />
+        <rect x="5" y="1.5" width="6" height="2" fill="black" />
+        <rect x="4.5" y="3.5" width="1" height="5" fill="black" />
+        <rect x="10.5" y="3.5" width="1" height="5" fill="black" />
+        <rect x="5" y="3" width="6" height="0.5" fill="#f1c40f" />
+        <rect x="7.5" y="1.5" width="1" height="1.5" fill="#f1c40f" />
+        <rect x="7.5" y="1" width="1" height="0.5" fill="#e74c3c" />
+        <rect x="4" y="7.5" width="8" height="4.5" fill="white" />
+        <rect x="3" y="7.5" width="1" height="2" fill="white" />
+        <rect x="12" y="7.5" width="1" height="2" fill="white" />
+        <rect x="5" y="7.5" width="6" height="1.5" fill="#f1c40f" />
+        <rect x="5.5" y="8" width="0.5" height="1" fill="#3498db" />
+        <rect x="7.7" y="8" width="0.5" height="1" fill="#e74c3c" />
+        <rect x="9.9" y="8" width="0.5" height="1" fill="#3498db" />
+        <rect x="7.7" y="7" width="0.5" height="0.5" fill="#f1c40f" />
+      </g>
+      <g id="cleopatra_set_a">
+        <rect x="2" y="5.5" width="0.5" height="8.5" fill="#f1c40f" />
+        <rect x="1.5" y="5.5" width="1.5" height="1.5" fill="#f1c40f" />
+        <rect x="1.7" y="6" width="1.1" height="0.5" fill="#bdc3c7" opacity="0.3" />
+        <rect x="3" y="9.5" width="1.2" height="2" fill="white" />
+        <rect x="3" y="11" width="1.2" height="0.5" fill="#e0ac69" />
+        <rect x="5.5" y="11.5" width="2" height="3" fill="#e0ac69" />
+        <rect x="5.5" y="14.5" width="2" height="0.5" fill="#f1c40f" />
+      </g>
+      <g id="cleopatra_set_b">
+        <rect x="11.8" y="9.5" width="1.2" height="2.5" fill="white" />
+        <rect x="11.8" y="11.5" width="1.2" height="0.5" fill="#e0ac69" />
+        <rect x="11.8" y="10.5" width="1.2" height="0.3" fill="#f1c40f" />
+        <rect x="8.5" y="11.5" width="2" height="3" fill="#e0ac69" />
+        <rect x="8.5" y="14.5" width="2" height="0.5" fill="#f1c40f" />
+      </g>
+    </defs>
+    <rect x="4" y="15" width="8" height="0.5" fill="black" opacity="0.1" />
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -1; 0 0" dur="0.6s" repeatCount="indefinite" />
+      <use href="#cleopatra_set_a" />
+    </g>
+    <g transform="translate(0, -1)">
+      <animateTransform attributeName="transform" type="translate" values="0 -1; 0 0; 0 -1" dur="0.6s" repeatCount="indefinite" />
+      <use href="#cleopatra_set_b" />
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 0.2; 0 0" dur="0.3s" repeatCount="indefinite" />
+      <use href="#cleopatra_torso" />
+    </g>
+  </svg>
+);
+
 const characterMap: Record<string, () => JSX.Element> = {
   gandalf: GandalfSVG,
   sherlock: SherlockSVG,
+  cleopatra: CleopatraSVG,
 };
 
 const PixelArtAvatar = ({ characterType, size = 128, className = "" }: PixelArtAvatarProps) => {

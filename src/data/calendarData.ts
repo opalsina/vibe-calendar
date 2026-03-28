@@ -252,6 +252,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Intellect", value: 88 },
       { label: "Legacy", value: 95 },
     ],
+    pixelArtType: "cleopatra",
     funFacts: [
       "Cleopatra spoke at least nine languages and was the first Ptolemaic ruler to learn Egyptian.",
       "She was closer in time to the Moon landing than to the building of the Great Pyramid.",

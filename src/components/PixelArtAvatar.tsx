@@ -197,10 +197,76 @@ const CleopatraSVG = () => (
   </svg>
 );
 
+const AstronautSVG = () => (
+  <svg width="100%" height="100%" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" style={{ imageRendering: "pixelated", background: "#000" }}>
+    <defs>
+      <g id="astronaut_torso">
+        <rect x="5" y="1" width="6" height="5" fill="#ecf0f1" />
+        <rect x="5.5" y="4.5" width="5" height="1" fill="#bdc3c7" />
+        <rect x="6" y="2" width="4" height="2.5" fill="#f39c12" />
+        <rect x="6.5" y="2.5" width="1" height="1" fill="white" opacity="0.3" />
+        <rect x="4" y="6" width="8" height="5" fill="#ecf0f1" />
+        <rect x="3" y="6" width="1" height="3" fill="#ecf0f1" />
+        <rect x="12" y="6" width="1" height="3" fill="#ecf0f1" />
+        <rect x="3" y="5" width="1" height="5" fill="#bdc3c7" />
+        <rect x="12" y="5" width="1" height="5" fill="#bdc3c7" />
+        <rect x="4" y="5" width="8" height="1" fill="#bdc3c7" />
+        <rect x="7" y="5.5" width="2" height="0.5" fill="#e74c3c" opacity="0.7" />
+        <rect x="6.5" y="7" width="3" height="2" fill="#7f8c8d" />
+        <rect x="7" y="7.5" width="0.5" height="0.5" fill="#e74c3c" />
+        <rect x="8.5" y="7.5" width="0.5" height="0.5" fill="#3498db" />
+      </g>
+      <g id="astronaut_set_a">
+        <rect x="2" y="5" width="0.5" height="10" fill="#7f8c8d" />
+        <rect x="0.5" y="5" width="1.5" height="3" fill="#e74c3c" />
+        <rect x="0.5" y="5" width="0.7" height="1.5" fill="#2980b9" />
+        <rect x="0.7" y="5.5" width="0.2" height="0.2" fill="white" />
+        <rect x="0.5" y="6.5" width="1.5" height="0.3" fill="white" />
+        <rect x="0.5" y="7.5" width="1.5" height="0.3" fill="white" />
+        <rect x="0.5" y="5" width="1.5" height="3" fill="white">
+          <animate attributeName="opacity" values="0;0.5;0" dur="2s" repeatCount="indefinite" />
+        </rect>
+        <rect x="3" y="8" width="1.2" height="2" fill="#ecf0f1" />
+        <rect x="3" y="9.5" width="1.2" height="1" fill="#bdc3c7" />
+        <rect x="5.5" y="11" width="2" height="3.5" fill="#ecf0f1" />
+        <rect x="5.5" y="14.5" width="2" height="0.5" fill="#bdc3c7" />
+      </g>
+      <g id="astronaut_set_b">
+        <rect x="11.8" y="8" width="1.2" height="3" fill="#ecf0f1" />
+        <rect x="11.8" y="10.5" width="1.2" height="1" fill="#bdc3c7" />
+        <rect x="8.5" y="11" width="2" height="3.5" fill="#ecf0f1" />
+        <rect x="8.5" y="14.5" width="2" height="0.5" fill="#bdc3c7" />
+      </g>
+    </defs>
+    <rect x="0" y="14" width="16" height="2" fill="#7f8c8d" />
+    <rect x="2" y="14.5" width="0.5" height="0.5" fill="white" opacity="0.3" />
+    <rect x="12" y="15" width="0.5" height="0.5" fill="white" opacity="0.2" />
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -1; 0 0" dur="0.6s" repeatCount="indefinite" />
+      <use href="#astronaut_set_a" />
+    </g>
+    <g transform="translate(0, -1)">
+      <animateTransform attributeName="transform" type="translate" values="0 -1; 0 0; 0 -1" dur="0.6s" repeatCount="indefinite" />
+      <use href="#astronaut_set_b" />
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 0.2; 0 0" dur="0.3s" repeatCount="indefinite" />
+      <use href="#astronaut_torso" />
+    </g>
+    <circle cx="2" cy="2" r="0.1" fill="white">
+      <animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="14" cy="4" r="0.1" fill="white">
+      <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" />
+    </circle>
+  </svg>
+);
+
 const characterMap: Record<string, () => JSX.Element> = {
   gandalf: GandalfSVG,
   sherlock: SherlockSVG,
   cleopatra: CleopatraSVG,
+  astronaut: AstronautSVG,
 };
 
 const PixelArtAvatar = ({ characterType, size = 128, className = "" }: PixelArtAvatarProps) => {

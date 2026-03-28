@@ -234,6 +234,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Influence", value: 85 },
       { label: "Legacy", value: 90 },
     ],
+    pixelArtType: "tesla",
     funFacts: [
       "Tesla could visualize entire inventions in his mind before building them.",
       "He once lit 200 lamps wirelessly from 25 miles away to demonstrate AC power.",

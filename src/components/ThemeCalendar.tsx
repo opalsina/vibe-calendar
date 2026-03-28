@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import CategoryToggle from "@/components/CategoryToggle";
 import EntryCard from "@/components/EntryCard";
 import ExpandedCard from "@/components/ExpandedCard";
+import PixelArtAvatar from "@/components/PixelArtAvatar";
 
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
@@ -156,10 +157,14 @@ const ThemeCalendar = () => {
                 </div>
               </div>
               {(() => {
-                const imgEntry = entries.find(e => e.image);
-                return imgEntry?.image ? (
-                  <img src={imgEntry.image} alt={imgEntry.name} className="w-10 h-10 rounded-lg object-cover shrink-0 bg-secondary" />
-                ) : (
+                const iconEntry = entries.find(e => e.image) || entries.find(e => e.pixelArtType);
+                if (iconEntry?.image) {
+                  return <img src={iconEntry.image} alt={iconEntry.name} className="w-10 h-10 rounded-lg object-cover shrink-0 bg-secondary" />;
+                }
+                if (iconEntry?.pixelArtType) {
+                  return <PixelArtAvatar characterType={iconEntry.pixelArtType} size={40} className="rounded-lg shrink-0" />;
+                }
+                return (
                   <div className="w-10 h-10 rounded-full border flex items-center justify-center shrink-0 bg-[hsl(33,20%,25%)] border-[hsl(var(--rs-stone))]">
                     <span className="text-[9px] text-muted-foreground">img</span>
                   </div>

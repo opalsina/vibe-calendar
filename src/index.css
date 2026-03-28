@@ -252,4 +252,90 @@
     );
     box-shadow: 0 0 10px hsl(35 50% 40% / 0.3);
   }
+
+  /* Legendary holographic glow */
+  @keyframes holo-glow {
+    0%   { border-color: hsl(0 80% 60%);   box-shadow: 0 0 15px hsl(0 80% 60% / 0.4),   inset 0 0 15px hsl(0 80% 60% / 0.1); }
+    16%  { border-color: hsl(45 90% 55%);  box-shadow: 0 0 15px hsl(45 90% 55% / 0.4),  inset 0 0 15px hsl(45 90% 55% / 0.1); }
+    33%  { border-color: hsl(120 60% 50%); box-shadow: 0 0 15px hsl(120 60% 50% / 0.4), inset 0 0 15px hsl(120 60% 50% / 0.1); }
+    50%  { border-color: hsl(195 80% 55%); box-shadow: 0 0 15px hsl(195 80% 55% / 0.4), inset 0 0 15px hsl(195 80% 55% / 0.1); }
+    66%  { border-color: hsl(260 70% 60%); box-shadow: 0 0 15px hsl(260 70% 60% / 0.4), inset 0 0 15px hsl(260 70% 60% / 0.1); }
+    83%  { border-color: hsl(320 70% 55%); box-shadow: 0 0 15px hsl(320 70% 55% / 0.4), inset 0 0 15px hsl(320 70% 55% / 0.1); }
+    100% { border-color: hsl(0 80% 60%);   box-shadow: 0 0 15px hsl(0 80% 60% / 0.4),   inset 0 0 15px hsl(0 80% 60% / 0.1); }
+  }
+
+  .legendary-glow {
+    animation: holo-glow 4s linear infinite;
+    border-width: 3px;
+  }
+
+  /* Legendary shimmer on entry card in calendar */
+  @keyframes holo-shimmer {
+    0%   { border-color: hsl(0 70% 55% / 0.6); }
+    25%  { border-color: hsl(120 50% 45% / 0.6); }
+    50%  { border-color: hsl(195 70% 50% / 0.6); }
+    75%  { border-color: hsl(280 60% 55% / 0.6); }
+    100% { border-color: hsl(0 70% 55% / 0.6); }
+  }
+
+  .legendary-shimmer {
+    animation: holo-shimmer 3s linear infinite;
+    border-width: 1.5px;
+  }
+
+  /* Calendar glassmorphism cells */
+  .calendar-cell {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .calendar-cell:hover {
+    transform: translateY(-3px);
+  }
+
+  .calendar-cell-active:hover {
+    box-shadow: 0 4px 20px hsl(var(--rs-gold) / 0.25),
+                0 0 30px hsl(var(--rs-gold) / 0.1);
+  }
+
+  .calendar-cell-empty:hover {
+    box-shadow: 0 4px 12px hsl(0 0% 0% / 0.3);
+  }
+
+  /* Magical floating particles */
+  @keyframes float-particle {
+    0%, 100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.3; }
+    25% { transform: translateY(-20px) translateX(10px) scale(1.2); opacity: 0.7; }
+    50% { transform: translateY(-10px) translateX(-5px) scale(0.9); opacity: 0.4; }
+    75% { transform: translateY(-25px) translateX(8px) scale(1.1); opacity: 0.6; }
+  }
+
+  @keyframes drift-rune {
+    0% { transform: rotate(0deg) translateY(0); opacity: 0.15; }
+    50% { transform: rotate(180deg) translateY(-15px); opacity: 0.35; }
+    100% { transform: rotate(360deg) translateY(0); opacity: 0.15; }
+  }
+
+  @keyframes ken-burns {
+    0% { transform: scale(1) translate(0, 0); }
+    33% { transform: scale(1.05) translate(-1%, -1%); }
+    66% { transform: scale(1.02) translate(1%, 0.5%); }
+    100% { transform: scale(1) translate(0, 0); }
+  }
+
+  .ken-burns-bg {
+    animation: ken-burns 20s ease-in-out infinite;
+  }
+
+  /* Header sparkle */
+  @keyframes sparkle-rotate {
+    0% { transform: rotate(0deg) scale(1); opacity: 0.6; }
+    50% { transform: rotate(180deg) scale(1.2); opacity: 1; }
+    100% { transform: rotate(360deg) scale(1); opacity: 0.6; }
+  }
+
+  .header-sparkle {
+    animation: sparkle-rotate 3s ease-in-out infinite;
+  }
 }

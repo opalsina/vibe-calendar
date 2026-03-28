@@ -42,7 +42,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Wisdom", value: 75 },
       { label: "Charisma", value: 82 },
     ],
-    image: aragornGif,
+    image: "/assets/aragorn-icon.jpg",
     gif: aragornGif,
     funFacts: [
       "His true name, Elessar, means 'Elfstone' in Quenya.",

@@ -154,21 +154,17 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
             )}
           </div>
           <div className="flex-1 flex flex-col gap-2 justify-center">
+            {entry.legendary && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-display uppercase tracking-widest bg-gradient-to-r from-amber-500/20 to-yellow-400/20 text-amber-300 border border-amber-500/30 w-fit">
+                <Sparkles className="w-3 h-3" />
+                Legendary
+              </span>
+            )}
             {entry.stats.map((stat, i) => (
               <StatBar key={stat.label} label={stat.label} value={stat.value} colorIndex={i} />
             ))}
           </div>
         </div>
-
-        {/* Legendary badge */}
-        {entry.legendary && (
-          <div className="absolute top-3 left-3 z-10">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-display uppercase tracking-widest bg-gradient-to-r from-amber-500/20 to-yellow-400/20 text-amber-300 border border-amber-500/30">
-              <Sparkles className="w-3 h-3" />
-              Legendary
-            </span>
-          </div>
-        )}
 
         {/* Close button */}
         <button

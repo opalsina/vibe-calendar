@@ -167,11 +167,11 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
         {/* Custom card background */}
         {entry.cardBg && (
           <div
-            className="absolute inset-0 z-0 rounded-xl overflow-hidden pointer-events-none opacity-20"
+            className="absolute inset-0 z-0 rounded-xl overflow-hidden pointer-events-none opacity-15"
             style={{
               backgroundImage: `url(${entry.cardBg})`,
               backgroundSize: "cover",
-              backgroundPosition: "center",
+              backgroundPosition: "bottom center",
             }}
           />
         )}

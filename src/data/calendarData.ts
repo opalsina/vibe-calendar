@@ -136,6 +136,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Charisma", value: 78 },
     ],
     image: "/assets/luke-skywalker.png",
+    gif: new URL("@/assets/luke-cardview.gif", import.meta.url).href,
     funFacts: [
       "Mark Hamill originally auditioned for the role of Han Solo, not Luke.",
       "Luke's original surname in early drafts was 'Starkiller'.",

@@ -180,12 +180,19 @@ const ThemeCalendar = () => {
                       ))}
                     </div>
                   </div>
-                  <div className={cn(
-                    "w-10 h-10 rounded-full bg-secondary/60 border flex items-center justify-center shrink-0",
-                    isFiction ? "border-fiction/40" : "border-nonfiction/40"
-                  )}>
-                    <span className="text-[9px] text-muted-foreground">img</span>
-                  </div>
+                  {(() => {
+                    const imgEntry = entries.find(e => e.image);
+                    return imgEntry?.image ? (
+                      <img src={imgEntry.image} alt={imgEntry.name} className="w-10 h-10 rounded-full object-cover shrink-0" />
+                    ) : (
+                      <div className={cn(
+                        "w-10 h-10 rounded-full bg-secondary/60 border flex items-center justify-center shrink-0",
+                        isFiction ? "border-fiction/40" : "border-nonfiction/40"
+                      )}>
+                        <span className="text-[9px] text-muted-foreground">img</span>
+                      </div>
+                    );
+                  })()}
                 </div>
               ))}
             </div>

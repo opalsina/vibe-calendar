@@ -24,41 +24,28 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
           isFiction ? "border-fiction/30 card-glow-fiction" : "border-nonfiction/30 card-glow-nonfiction"
         )}
       >
-        {/* Placeholder image */}
-        <div className={cn(
-          "w-full h-36 md:h-48 flex items-center justify-center shrink-0",
-          isFiction ? "bg-fiction/10" : "bg-nonfiction/10"
-        )}>
-          {entry.gif ? (
-            <img src={entry.gif} alt={entry.name} className="h-full object-contain" />
-          ) : entry.image ? (
-            <img src={entry.image} alt={entry.name} className="h-full object-contain" />
-          ) : (
-            <div className="flex flex-col items-center gap-2 text-muted-foreground">
-              {entry.type === "character" ? <User className="w-12 h-12 md:w-16 md:h-16" /> : <Zap className="w-12 h-12 md:w-16 md:h-16" />}
-              <span className="text-xs md:text-sm font-body italic">GIF placeholder</span>
-            </div>
-          )}
-        </div>
-
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 p-1.5 rounded-full bg-background/60 backdrop-blur-sm text-foreground hover:bg-background/80 transition-colors"
-        >
-          <X className="w-4 h-4" />
-        </button>
-
-        {/* Stats - below image on mobile, overlay on desktop */}
-        <div className="px-4 pt-3 md:hidden flex flex-col gap-2">
-          {entry.stats.map((stat, i) => (
-            <StatBar key={stat.label} label={stat.label} value={stat.value} colorIndex={i} />
-          ))}
-        </div>
-        <div className="absolute top-14 right-3 hidden md:flex flex-col gap-2 w-32">
-          {entry.stats.map((stat, i) => (
-            <StatBar key={stat.label} label={stat.label} value={stat.value} colorIndex={i} />
-          ))}
+        {/* Image + Stats side by side */}
+        <div className="flex gap-3 p-4">
+          <div className={cn(
+            "w-1/2 aspect-square rounded-lg flex items-center justify-center shrink-0",
+            isFiction ? "bg-fiction/10" : "bg-nonfiction/10"
+          )}>
+            {entry.gif ? (
+              <img src={entry.gif} alt={entry.name} className="h-full w-full object-contain rounded-lg" />
+            ) : entry.image ? (
+              <img src={entry.image} alt={entry.name} className="h-full w-full object-contain rounded-lg" />
+            ) : (
+              <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                {entry.type === "character" ? <User className="w-10 h-10 md:w-12 md:h-12" /> : <Zap className="w-10 h-10 md:w-12 md:h-12" />}
+                <span className="text-[10px] md:text-xs font-body italic">GIF placeholder</span>
+              </div>
+            )}
+          </div>
+          <div className="flex-1 flex flex-col gap-2 justify-center">
+            {entry.stats.map((stat, i) => (
+              <StatBar key={stat.label} label={stat.label} value={stat.value} colorIndex={i} />
+            ))}
+          </div>
         </div>
 
         {/* Content */}

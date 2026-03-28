@@ -45,6 +45,16 @@ const generateIcs = (entry: CalendarEntry): string => {
 
 const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   const [copied, setCopied] = useState(false);
+  const isFiction = entry.category === "fiction";
+
+  // Play open SFX
+  useEffect(() => {
+    if (isFiction) {
+      playMagicShimmerSfx();
+    } else {
+      playParchmentSfx();
+    }
+  }, []);
 
   const handleAddToCalendar = () => {
     const icsContent = generateIcs(entry);

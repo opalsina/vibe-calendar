@@ -19,6 +19,7 @@ import stalinGif from "@/assets/stalin.gif";
 import johnWickGif from "@/assets/john-wick.gif";
 import juliusCaesarGif from "@/assets/julius-caesar.gif";
 import kratosGif from "@/assets/kratos.gif";
+import steveJobsGif from "@/assets/steve-jobs.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -681,6 +682,30 @@ export const calendarEntries: CalendarEntry[] = [
       "Kratos' signature Blades of Chaos were inspired by the concept of weapons that could never be discarded — they are literally chained to his arms as a reminder of his servitude.",
       "The 2018 soft reboot shifted the setting from Greek to Norse mythology and introduced Kratos' son Atreus, transforming the series from pure action to an emotional father-son journey.",
       "Kratos has killed more gods than any other video game character in history, including Zeus, Poseidon, Hades, Baldur, and Thor.",
+    ],
+  },
+  {
+    id: "h9",
+    name: "Founding of Apple",
+    type: "event",
+    category: "nonfiction",
+    genre: "history",
+    month: 4,
+    day: 1,
+    year: 1976,
+    description:
+      "Steve Jobs, Steve Wozniak, and Ronald Wayne founded Apple Computer Company in the Jobs family garage in Los Altos, California. What began as a small venture selling hand-built circuit boards would grow into the world's most valuable company, revolutionizing personal computing, music, phones, and tablets.",
+    stats: [
+      { label: "Impact", value: 100 },
+      { label: "Innovation", value: 100 },
+      { label: "Drama", value: 85 },
+    ],
+    image: "/assets/steve-jobs-icon.jpg",
+    gif: steveJobsGif,
+    funFacts: [
+      "Ronald Wayne, the third co-founder, sold his 10% stake just 12 days later for $800. That share would be worth over $300 billion today.",
+      "The Apple I was priced at $666.66 because Wozniak liked repeating digits — not for any sinister reason.",
+      "Jobs and Wozniak funded their first batch of Apple I computers by selling Jobs' VW van and Wozniak's HP scientific calculator.",
     ],
   },
 ];

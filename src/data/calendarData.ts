@@ -1,4 +1,6 @@
 import lukeCardviewGif from "@/assets/luke-cardview.gif";
+import titanicGif from "@/assets/titanic.gif";
+import titanicIcon from "@/assets/titanic-icon.png";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -244,6 +246,28 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "The Ottoman cannons were so massive they could only fire seven times a day.",
       "The fall ended 1,100 years of Roman imperial rule in the East.",
+    ],
+  },
+  {
+    id: "nf6",
+    name: "Sinking of the Titanic",
+    type: "event",
+    category: "nonfiction",
+    genre: "history",
+    month: 4,
+    day: 15,
+    description:
+      "RMS Titanic struck an iceberg on April 14, 1912 and sank in the early hours of April 15. Over 1,500 of the 2,224 passengers and crew perished, making it one of the deadliest maritime disasters in history.",
+    stats: [
+      { label: "Scale", value: 92 },
+      { label: "Impact", value: 98 },
+      { label: "Legacy", value: 100 },
+    ],
+    image: titanicIcon,
+    gif: titanicGif,
+    funFacts: [
+      "The Titanic's band famously continued playing music as the ship sank to calm passengers.",
+      "The wreck was not discovered until 1985, over 73 years after it sank, at a depth of 3,800 meters.",
     ],
   },
 ];

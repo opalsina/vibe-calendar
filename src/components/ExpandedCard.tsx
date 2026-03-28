@@ -162,7 +162,7 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
 
         {/* Legendary badge */}
         {entry.legendary && (
-          <div className="absolute top-12 left-4 z-10">
+          <div className="absolute top-3 left-3 z-10">
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-display uppercase tracking-widest bg-gradient-to-r from-amber-500/20 to-yellow-400/20 text-amber-300 border border-amber-500/30">
               <Sparkles className="w-3 h-3" />
               Legendary

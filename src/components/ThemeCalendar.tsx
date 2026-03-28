@@ -140,11 +140,15 @@ const ThemeCalendar = () => {
       </svg>
       {/* Themed background */}
       <div
-        className={cn("fixed inset-0 z-0 pointer-events-none transition-opacity duration-500", isHistorical ? "opacity-15" : isFiction ? "opacity-10" : "opacity-0")}
+        className={cn("fixed inset-0 z-0 pointer-events-none transition-opacity duration-500", 
+          isHistorical ? "opacity-15" : isFiction ? "opacity-10" : "opacity-12"
+        )}
         style={{
           backgroundImage: isHistorical
             ? "url(/assets/parchment-bg.png)"
-            : "url(/assets/runescape-map-bg.png)",
+            : isFiction
+              ? "url(/assets/runescape-map-bg.png)"
+              : "url(/assets/both-theme-bg.jpg)",
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

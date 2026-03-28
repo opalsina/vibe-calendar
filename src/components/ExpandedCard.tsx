@@ -139,7 +139,7 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
             onClick={handleAddToCalendar}
           >
             {copied ? <Check className="w-4 h-4" /> : <CalendarPlus className="w-4 h-4" />}
-            {copied ? "Link Copied!" : "Add to Calendar"}
+            {copied ? "Downloaded!" : "Add to Calendar"}
           </button>
         </div>
       </div>

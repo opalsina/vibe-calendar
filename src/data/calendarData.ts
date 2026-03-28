@@ -14,6 +14,7 @@ import gagarinGif from "@/assets/gagarin.gif";
 import dobbyGif from "@/assets/dobby.gif";
 import katnissGif from "@/assets/katniss.gif";
 import elizabethGif from "@/assets/elizabeth.gif";
+import mehrunesDagonGif from "@/assets/mehrunes-dagon.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -558,6 +559,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "Elizabeth II was a trained mechanic and military truck driver during World War II.",
       "She owned over 30 corgis during her lifetime and helped create the 'dorgi' breed by crossing a corgi with a dachshund.",
+    ],
+  },
+  {
+    id: "f11",
+    name: "Destruction of Senchal",
+    type: "event",
+    category: "fiction",
+    genre: "fantasy",
+    month: 3,
+    day: 25,
+    year: 2920,
+    description:
+      "On the 25th of First Seed, 1E 2920, the Sea Lord unleashed devastation upon the city of Senchal in Elsweyr — one of the greatest tragedies in Tamrielic history before the dawn of the Second Era. In Tamriel, March is known as First Seed, a month of growth shadowed by dark memories.",
+    stats: [
+      { label: "Scale", value: 94 },
+      { label: "Impact", value: 92 },
+      { label: "Drama", value: 90 },
+    ],
+    image: "/assets/mehrunes-dagon-icon.jpg",
+    gif: mehrunesDagonGif,
+    funFacts: [
+      "First Seed is the third month of the Tamrielic calendar and marks the beginning of spring across most provinces.",
+      "The events of 1E 2920 are chronicled in the in-game book series '2920, The Last Year of the First Era'.",
     ],
   },
 ];

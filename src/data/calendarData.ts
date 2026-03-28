@@ -5,6 +5,7 @@ import aragornGif from "@/assets/aragorn.gif";
 import davinciGif from "@/assets/davinci.gif";
 import gokuGif from "@/assets/goku.gif";
 import batmanGif from "@/assets/batman.gif";
+import chernobylGif from "@/assets/chernobyl.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -335,6 +336,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "Batman first appeared in Detective Comics #27 in May 1939, created by Bob Kane and Bill Finger.",
       "Bruce Wayne's fortune is estimated at over $9 billion, making him one of the richest fictional characters.",
+    ],
+  },
+  {
+    id: "nf7",
+    name: "Chernobyl Disaster",
+    type: "event",
+    category: "nonfiction",
+    genre: "history",
+    month: 4,
+    day: 26,
+    year: 1986,
+    description:
+      "The worst nuclear power plant disaster in history occurred at the Chernobyl Nuclear Power Plant in the Ukrainian SSR. Reactor No. 4 exploded during a safety test, releasing massive amounts of radioactive contamination across Europe.",
+    stats: [
+      { label: "Scale", value: 98 },
+      { label: "Impact", value: 100 },
+      { label: "Legacy", value: 97 },
+    ],
+    image: "/assets/chernobyl-icon.jpg",
+    gif: chernobylGif,
+    funFacts: [
+      "The Chernobyl Exclusion Zone has become an unexpected wildlife sanctuary, with wolves, wild horses, and other animals thriving in the absence of humans.",
+      "The 'Elephant's Foot' — a mass of molten radioactive material — was so lethal that 30 seconds of exposure would be fatal.",
     ],
   },
 ];

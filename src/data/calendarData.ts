@@ -720,6 +720,28 @@ export const calendarEntries: CalendarEntry[] = [
     ],
   },
   {
+    id: "f-vainamoinen",
+    name: "Väinämöisen laulukisa",
+    type: "event",
+    category: "fiction",
+    genre: "fantasy",
+    month: 3,
+    day: 18,
+    year: 0,
+    description:
+      "Kalevalan tunnetuin kohtaus: vanha tietäjä Väinämöinen haastaa nuoren ja ylimielisen Joukahaisen laulukisaan. Väinämöinen laulaa niin mahtavasti, että Joukahainen vajoaa suohon ja joutuu lunnaaksi lupaamaan sisarensa Ainon.",
+    stats: [
+      { label: "Power", value: 95 },
+      { label: "Wisdom", value: 99 },
+      { label: "Drama", value: 90 },
+    ],
+    gif: vainamoinenGif,
+    funFacts: [
+      "Väinämöinen on ikivanha tietäjä, joka syntyi merestä ja kellui aalloilla 30 vuotta ennen rantautumistaan.",
+      "Kalevala koostuu 22 795 säkeestä, jotka Elias Lönnrot kokosi suomalaisesta kansanrunoudesta.",
+    ],
+  },
+  {
     id: "f-darthvader",
     name: "Darth Vader",
     type: "character",

@@ -23,6 +23,7 @@ import kratosGif from "@/assets/kratos.gif";
 import steveJobsGif from "@/assets/steve-jobs.gif";
 import darthVaderGif from "@/assets/darth-vader.gif";
 import darthVaderThumb from "@/assets/darth-vader-thumb.jpg";
+import vainamoinenGif from "@/assets/vainamoinen.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -717,6 +718,28 @@ export const calendarEntries: CalendarEntry[] = [
       "Ronald Wayne, the third co-founder, sold his 10% stake just 12 days later for $800. That share would be worth over $300 billion today.",
       "The Apple I was priced at $666.66 because Wozniak liked repeating digits — not for any sinister reason.",
       "Jobs and Wozniak funded their first batch of Apple I computers by selling Jobs' VW van and Wozniak's HP scientific calculator.",
+    ],
+  },
+  {
+    id: "f-vainamoinen",
+    name: "Väinämöisen laulukisa",
+    type: "event",
+    category: "fiction",
+    genre: "fantasy",
+    month: 3,
+    day: 18,
+    year: 0,
+    description:
+      "Kalevalan tunnetuin kohtaus: vanha tietäjä Väinämöinen haastaa nuoren ja ylimielisen Joukahaisen laulukisaan. Väinämöinen laulaa niin mahtavasti, että Joukahainen vajoaa suohon ja joutuu lunnaaksi lupaamaan sisarensa Ainon.",
+    stats: [
+      { label: "Power", value: 95 },
+      { label: "Wisdom", value: 99 },
+      { label: "Drama", value: 90 },
+    ],
+    gif: vainamoinenGif,
+    funFacts: [
+      "Väinämöinen on ikivanha tietäjä, joka syntyi merestä ja kellui aalloilla 30 vuotta ennen rantautumistaan.",
+      "Kalevala koostuu 22 795 säkeestä, jotka Elias Lönnrot kokosi suomalaisesta kansanrunoudesta.",
     ],
   },
   {

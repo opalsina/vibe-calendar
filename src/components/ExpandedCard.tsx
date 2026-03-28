@@ -1,9 +1,10 @@
 import { CalendarEntry } from "@/data/calendarData";
 import { cn } from "@/lib/utils";
 import { X, CalendarPlus, User, Zap, Sparkles, Check } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import StatBar from "./StatBar";
 import PixelArtAvatar from "./PixelArtAvatar";
+import { playParchmentSfx, playMagicShimmerSfx, playQuillScratchSfx, playSwordClangSfx } from "@/lib/sfx";
 
 interface ExpandedCardProps {
   entry: CalendarEntry;

@@ -129,6 +129,15 @@ const ThemeCalendar = () => {
 
   return (
     <div className={cn("min-h-screen px-3 py-4 md:p-8 theme-runescape transition-colors duration-500", isHistorical ? "bg-[hsl(35,25%,18%)]" : "bg-background")}>
+      {/* SVG filter for hand-drawn wobbly edges */}
+      <svg className="absolute w-0 h-0" aria-hidden="true">
+        <defs>
+          <filter id="fiction-rough-edge">
+            <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="4" seed="2" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
       {/* Themed background */}
       <div
         className={cn("fixed inset-0 z-0 pointer-events-none transition-opacity duration-500", isHistorical ? "opacity-15" : isFiction ? "opacity-10" : "opacity-0")}

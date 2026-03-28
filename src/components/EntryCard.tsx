@@ -8,10 +8,17 @@ interface EntryCardProps {
 }
 
 const EntryCard = ({ entry, onClick }: EntryCardProps) => {
+  const isNonfiction = entry.category === "nonfiction";
+
   return (
     <button
       onClick={onClick}
-      className="w-full text-left px-1.5 py-0.5 rounded text-xs truncate transition-all duration-200 flex items-center gap-1 hover:scale-[1.02] cursor-pointer bg-[hsl(42,75%,55%,0.15)] text-[hsl(var(--rs-gold))] hover:bg-[hsl(42,75%,55%,0.25)] border border-[hsl(var(--rs-stone)/0.4)]"
+      className={cn(
+        "w-full text-left px-1.5 py-0.5 rounded text-xs truncate transition-all duration-200 flex items-center gap-1 hover:scale-[1.02] cursor-pointer border border-[hsl(var(--rs-stone)/0.4)]",
+        isNonfiction
+          ? "bg-[hsl(175,60%,45%,0.15)] text-[hsl(var(--rs-teal))] hover:bg-[hsl(175,60%,45%,0.25)]"
+          : "bg-[hsl(42,75%,55%,0.15)] text-[hsl(var(--rs-gold))] hover:bg-[hsl(42,75%,55%,0.25)]"
+      )}
     >
       {entry.type === "character" ? (
         <User className="w-3 h-3 shrink-0" />

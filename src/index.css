@@ -100,6 +100,8 @@
     --rs-parchment-dark: 35 35% 65%;
     --rs-gold: 42 85% 55%;
     --rs-gold-dark: 42 70% 35%;
+    --rs-teal: 175 60% 45%;
+    --rs-teal-dark: 175 45% 30%;
   }
 }
 
@@ -165,6 +167,11 @@
   .rs-gold-text {
     color: hsl(var(--rs-gold));
     text-shadow: 1px 1px 2px hsl(var(--rs-gold-dark) / 0.6);
+  }
+
+  .rs-teal-text {
+    color: hsl(var(--rs-teal));
+    text-shadow: 1px 1px 2px hsl(var(--rs-teal-dark) / 0.6);
   }
 
   .rs-card {

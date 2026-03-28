@@ -34,7 +34,7 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
           ) : (
             <div className="flex flex-col items-center gap-2 text-muted-foreground">
               {entry.type === "character" ? <User className="w-12 h-12 md:w-16 md:h-16" /> : <Zap className="w-12 h-12 md:w-16 md:h-16" />}
-              <span className="text-xs md:text-sm font-body italic">Image placeholder</span>
+              <span className="text-xs md:text-sm font-body italic">GIF placeholder</span>
             </div>
           )}
         </div>

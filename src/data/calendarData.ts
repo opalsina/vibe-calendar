@@ -6,6 +6,7 @@ import davinciGif from "@/assets/davinci.gif";
 import gokuGif from "@/assets/goku.gif";
 import batmanGif from "@/assets/batman.gif";
 import chernobylGif from "@/assets/chernobyl.gif";
+import simoHayhaGif from "@/assets/simo-hayha.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -359,6 +360,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "The Chernobyl Exclusion Zone has become an unexpected wildlife sanctuary, with wolves, wild horses, and other animals thriving in the absence of humans.",
       "The 'Elephant's Foot' — a mass of molten radioactive material — was so lethal that 30 seconds of exposure would be fatal.",
+    ],
+  },
+  {
+    id: "nf8",
+    name: "Simo Häyhä",
+    type: "character",
+    category: "nonfiction",
+    genre: "history",
+    month: 4,
+    day: 1,
+    year: 2002,
+    description:
+      "Finnish sniper known as 'White Death', credited with over 500 kills during the Winter War (1939–1940). The deadliest sniper in recorded history, he operated in temperatures as low as -40°C.",
+    stats: [
+      { label: "Accuracy", value: 100 },
+      { label: "Stealth", value: 98 },
+      { label: "Legacy", value: 95 },
+    ],
+    image: "/assets/simo-hayha-icon.jpg",
+    gif: simoHayhaGif,
+    funFacts: [
+      "Häyhä used iron sights instead of a telescopic sight to present a smaller target and avoid lens glare.",
+      "He survived being shot in the jaw by an explosive bullet and lived to the age of 96.",
     ],
   },
 ];

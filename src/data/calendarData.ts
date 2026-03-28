@@ -11,6 +11,7 @@ export interface CalendarEntry {
   description: string;
   stats: { label: string; value: number }[];
   image?: string;
+  funFacts?: string[];
 }
 
 export const calendarEntries: CalendarEntry[] = [
@@ -28,6 +29,10 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Wisdom", value: 75 },
       { label: "Charisma", value: 82 },
     ],
+    funFacts: [
+      "His true name, Elessar, means 'Elfstone' in Quenya.",
+      "He wandered Middle-earth for decades under the alias 'Strider' before claiming his throne.",
+    ],
   },
   {
     id: "f2",
@@ -41,6 +46,10 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Intellect", value: 97 },
       { label: "Combat", value: 62 },
       { label: "Social", value: 35 },
+    ],
+    funFacts: [
+      "Conan Doyle killed off Holmes in 1893 but public outcry forced him to bring the detective back.",
+      "Holmes is the most portrayed literary character in film and TV history.",
     ],
   },
   {
@@ -56,6 +65,10 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Impact", value: 88 },
       { label: "Drama", value: 99 },
     ],
+    funFacts: [
+      "In the books, the battle lasted an entire night from dusk until dawn.",
+      "Peter Jackson's film version took four months of night shoots to complete.",
+    ],
   },
   {
     id: "f4",
@@ -70,6 +83,10 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Wisdom", value: 98 },
       { label: "Charisma", value: 80 },
     ],
+    funFacts: [
+      "Gandalf is over 2,000 years old in Middle-earth, but his true spirit is timeless as a Maia.",
+      "He is one of only three beings to have wielded an Elven Ring of Power.",
+    ],
   },
   {
     id: "f5",
@@ -83,6 +100,10 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Scale", value: 70 },
       { label: "Impact", value: 99 },
       { label: "Drama", value: 100 },
+    ],
+    funFacts: [
+      "George R.R. Martin planned the Red Wedding from the very beginning of the series.",
+      "The phrase 'The Lannisters send their regards' became one of the most iconic lines in fantasy fiction.",
     ],
   },
   {
@@ -99,6 +120,10 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Charisma", value: 78 },
     ],
     image: "/assets/luke-skywalker.png",
+    funFacts: [
+      "Mark Hamill originally auditioned for the role of Han Solo, not Luke.",
+      "Luke's original surname in early drafts was 'Starkiller'.",
+    ],
   },
   // Non-fiction
   {
@@ -114,6 +139,10 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Artistry", value: 98 },
       { label: "Legacy", value: 95 },
     ],
+    funFacts: [
+      "Da Vinci wrote his notes in mirror script — right to left — possibly to keep them secret.",
+      "He designed a rudimentary helicopter and tank over 400 years before they were built.",
+    ],
   },
   {
     id: "nf2",
@@ -127,6 +156,10 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Scale", value: 100 },
       { label: "Impact", value: 99 },
       { label: "Legacy", value: 97 },
+    ],
+    funFacts: [
+      "Armstrong's first step was with his left foot.",
+      "The Apollo 11 computer had less processing power than a modern calculator.",
     ],
   },
   {
@@ -142,6 +175,10 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Influence", value: 85 },
       { label: "Legacy", value: 90 },
     ],
+    funFacts: [
+      "Tesla could visualize entire inventions in his mind before building them.",
+      "He once lit 200 lamps wirelessly from 25 miles away to demonstrate AC power.",
+    ],
   },
   {
     id: "nf4",
@@ -156,6 +193,10 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Intellect", value: 88 },
       { label: "Legacy", value: 95 },
     ],
+    funFacts: [
+      "Cleopatra spoke at least nine languages and was the first Ptolemaic ruler to learn Egyptian.",
+      "She was closer in time to the Moon landing than to the building of the Great Pyramid.",
+    ],
   },
   {
     id: "nf5",
@@ -169,6 +210,10 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Scale", value: 95 },
       { label: "Impact", value: 100 },
       { label: "Legacy", value: 98 },
+    ],
+    funFacts: [
+      "The Ottoman cannons were so massive they could only fire seven times a day.",
+      "The fall ended 1,100 years of Roman imperial rule in the East.",
     ],
   },
 ];

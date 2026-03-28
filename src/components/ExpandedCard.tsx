@@ -1,6 +1,6 @@
 import { CalendarEntry } from "@/data/calendarData";
 import { cn } from "@/lib/utils";
-import { X, CalendarPlus, User, Zap } from "lucide-react";
+import { X, CalendarPlus, User, Zap, Sparkles } from "lucide-react";
 import StatBar from "./StatBar";
 
 interface ExpandedCardProps {
@@ -77,6 +77,26 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
           <p className="text-sm md:text-base text-foreground/80 font-body leading-relaxed mb-4">
             {entry.description}
           </p>
+
+          {entry.funFacts && entry.funFacts.length > 0 && (
+            <div className="mb-4">
+              <h3 className={cn(
+                "flex items-center gap-1.5 text-sm font-display uppercase tracking-widest mb-2",
+                isFiction ? "text-fiction" : "text-nonfiction"
+              )}>
+                <Sparkles className="w-3.5 h-3.5" />
+                Fun Facts
+              </h3>
+              <ul className="space-y-1.5">
+                {entry.funFacts.map((fact, i) => (
+                  <li key={i} className="text-sm text-foreground/70 font-body leading-relaxed flex gap-2">
+                    <span className={cn("mt-1.5 w-1.5 h-1.5 rounded-full shrink-0", isFiction ? "bg-fiction/60" : "bg-nonfiction/60")} />
+                    {fact}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <button
             className={cn(

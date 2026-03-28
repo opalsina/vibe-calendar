@@ -10,6 +10,7 @@ export interface CalendarEntry {
   day: number;
   description: string;
   stats: { label: string; value: number }[];
+  image?: string;
 }
 
 export const calendarEntries: CalendarEntry[] = [
@@ -83,6 +84,21 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Impact", value: 99 },
       { label: "Drama", value: 100 },
     ],
+  },
+  {
+    id: "f6",
+    name: "Luke Skywalker",
+    type: "character",
+    category: "fiction",
+    month: 5,
+    day: 4,
+    description: "A Jedi Knight from Tatooine who played a pivotal role in the fall of the Galactic Empire. Son of Anakin Skywalker, trained by Obi-Wan Kenobi and Yoda.",
+    stats: [
+      { label: "Force", value: 92 },
+      { label: "Combat", value: 85 },
+      { label: "Charisma", value: 78 },
+    ],
+    image: "/assets/luke-skywalker.png",
   },
   // Non-fiction
   {

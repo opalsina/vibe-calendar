@@ -29,10 +29,14 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
           "w-full h-36 md:h-48 flex items-center justify-center shrink-0",
           isFiction ? "bg-fiction/10" : "bg-nonfiction/10"
         )}>
-          <div className="flex flex-col items-center gap-2 text-muted-foreground">
-            {entry.type === "character" ? <User className="w-12 h-12 md:w-16 md:h-16" /> : <Zap className="w-12 h-12 md:w-16 md:h-16" />}
-            <span className="text-xs md:text-sm font-body italic">Image placeholder</span>
-          </div>
+          {entry.image ? (
+            <img src={entry.image} alt={entry.name} className="h-full object-contain" />
+          ) : (
+            <div className="flex flex-col items-center gap-2 text-muted-foreground">
+              {entry.type === "character" ? <User className="w-12 h-12 md:w-16 md:h-16" /> : <Zap className="w-12 h-12 md:w-16 md:h-16" />}
+              <span className="text-xs md:text-sm font-body italic">Image placeholder</span>
+            </div>
+          )}
         </div>
 
         {/* Close button */}

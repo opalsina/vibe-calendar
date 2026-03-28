@@ -15,6 +15,7 @@ import dobbyGif from "@/assets/dobby.gif";
 import katnissGif from "@/assets/katniss.gif";
 import elizabethGif from "@/assets/elizabeth.gif";
 import mehrunesDagonGif from "@/assets/mehrunes-dagon.gif";
+import stalinGif from "@/assets/stalin.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -583,6 +584,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "First Seed is the third month of the Tamrielic calendar and marks the beginning of spring across most provinces.",
       "The events of 1E 2920 are chronicled in the in-game book series '2920, The Last Year of the First Era'.",
+    ],
+  },
+  {
+    id: "nf14",
+    name: "Death of Joseph Stalin",
+    type: "event",
+    category: "nonfiction",
+    genre: "history",
+    month: 3,
+    day: 5,
+    year: 1953,
+    description:
+      "Joseph Stalin, the long-reigning leader of the Soviet Union, died on March 5, 1953. His rule saw rapid industrialization but also mass repression, the Gulag system, and millions of deaths through famine and political purges.",
+    stats: [
+      { label: "Scale", value: 98 },
+      { label: "Impact", value: 100 },
+      { label: "Legacy", value: 95 },
+    ],
+    image: "/assets/stalin-icon.jpg",
+    gif: stalinGif,
+    funFacts: [
+      "Stalin's inner circle was reportedly too afraid to call a doctor when he suffered his fatal stroke, delaying medical aid for hours.",
+      "His real surname was Jughashvili — 'Stalin' means 'Man of Steel' in Russian, a name he adopted as a revolutionary.",
     ],
   },
 ];

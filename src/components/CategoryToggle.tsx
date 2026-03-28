@@ -1,22 +1,29 @@
-import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Category } from "@/data/calendarData";
 
 interface CategoryToggleProps {
   value: Category;
   onChange: (cat: Category) => void;
+  isRunescape?: boolean;
 }
 
-const CategoryToggle = ({ value, onChange }: CategoryToggleProps) => {
+const CategoryToggle = ({ value, onChange, isRunescape }: CategoryToggleProps) => {
   return (
-    <div className="flex items-center gap-1 rounded-lg bg-secondary p-1">
+    <div className={cn(
+      "flex items-center gap-1 rounded-lg p-1",
+      isRunescape ? "rs-card" : "bg-secondary"
+    )}>
       <button
         onClick={() => onChange("fiction")}
         className={cn(
           "px-4 py-1.5 rounded-md text-sm font-display tracking-wider transition-all duration-200",
-          value === "fiction"
-            ? "bg-fiction text-fiction-foreground shadow-md"
-            : "text-muted-foreground hover:text-foreground"
+          isRunescape
+            ? (value === "fiction"
+                ? "rs-parchment font-bold shadow-md"
+                : "text-muted-foreground hover:text-foreground")
+            : (value === "fiction"
+                ? "bg-fiction text-fiction-foreground shadow-md"
+                : "text-muted-foreground hover:text-foreground")
         )}
       >
         Fiction

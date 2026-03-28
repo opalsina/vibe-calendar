@@ -223,8 +223,11 @@ const ThemeCalendar = () => {
               className="rounded-lg p-3 flex items-center gap-3 rs-card"
             >
               <div className="flex-1 min-w-0">
-                <span className="text-sm font-display font-semibold rs-gold-text">
+                <span className="relative inline-block text-sm font-display font-semibold rs-gold-text">
                   {MONTH_NAMES_SHORT[month - 1]} {day}
+                  {day === TODAY_DAY && month === TODAY_MONTH + 1 && (
+                    <HandDrawnCircle className="absolute -inset-2 w-[calc(100%+16px)] h-[calc(100%+16px)] pointer-events-none" />
+                  )}
                 </span>
                 <div className="mt-2 flex flex-col gap-1.5">
                   {entries.map((e) => (
@@ -295,10 +298,13 @@ const ThemeCalendar = () => {
                     )}
                   >
                     <span className={cn(
-                      "text-xs font-display",
+                      "text-xs font-display relative inline-block",
                       entries.length > 0 ? "rs-gold-text" : "text-muted-foreground"
                     )}>
                       {day}
+                      {day === TODAY_DAY && currentMonth === TODAY_MONTH && currentYear === TODAY_YEAR && (
+                        <HandDrawnCircle className="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] pointer-events-none" />
+                      )}
                     </span>
                     <div className="mt-1 flex flex-col gap-0.5">
                       {characters.map((c) => (

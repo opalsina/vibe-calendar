@@ -23,6 +23,7 @@ import kratosGif from "@/assets/kratos.gif";
 import steveJobsGif from "@/assets/steve-jobs.gif";
 import darthVaderGif from "@/assets/darth-vader.gif";
 import darthVaderThumb from "@/assets/darth-vader-thumb.jpg";
+import vainamoinenGif from "@/assets/vainamoinen.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";

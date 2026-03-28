@@ -125,21 +125,27 @@ const ThemeCalendar = () => {
 
   const isHistorical = category === "nonfiction";
 
+  const isFiction = category === "fiction";
+
   return (
     <div className={cn("min-h-screen px-3 py-4 md:p-8 theme-runescape transition-colors duration-500", isHistorical ? "bg-[hsl(35,25%,18%)]" : "bg-background")}>
-      {/* Parchment background for historical mode */}
-      {isHistorical && (
-        <div
-          className="fixed inset-0 z-0 opacity-15 pointer-events-none"
-          style={{
-            backgroundImage: "url(/assets/parchment-bg.png)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        />
-      )}
-      <div className={cn("relative z-10 max-w-5xl mx-auto rs-stone-frame rounded-lg p-3 md:p-6", isHistorical && "bg-[hsl(33,22%,16%/0.85)] backdrop-blur-sm")}>
+      {/* Themed background */}
+      <div
+        className={cn("fixed inset-0 z-0 pointer-events-none transition-opacity duration-500", isHistorical ? "opacity-15" : isFiction ? "opacity-10" : "opacity-0")}
+        style={{
+          backgroundImage: isHistorical
+            ? "url(/assets/parchment-bg.png)"
+            : "url(/assets/runescape-map-bg.png)",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+      <div className={cn(
+        "relative z-10 max-w-5xl mx-auto rs-stone-frame rounded-lg p-3 md:p-6",
+        isHistorical && "bg-[hsl(33,22%,16%/0.85)] backdrop-blur-sm",
+        isFiction && "bg-[hsl(35,30%,14%/0.85)] backdrop-blur-sm"
+      )}>
         {/* Header */}
         <div className="flex items-center justify-center mb-3 md:mb-6">
           <CategoryToggle value={category} onChange={setCategory} />

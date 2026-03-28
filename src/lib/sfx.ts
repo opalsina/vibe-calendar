@@ -71,6 +71,15 @@ export const playDorianConceptMusic = () => {
   playMusicFile("/assets/fiction-theme.m4a", 5, 1);
 };
 
+/** Darth Vader: Imperial March – plays continuously until stopped */
+export const playImperialMarch = () => {
+  stopMusic(0.3);
+  const audio = new Audio("/assets/imperial-march.mp3");
+  audio.volume = 0.4;
+  currentAudio = audio;
+  audio.play().catch(() => {});
+};
+
 /** Historical: parchment rustle / quill scratch */
 export const playParchmentSfx = () => {
   const ctx = getCtx();

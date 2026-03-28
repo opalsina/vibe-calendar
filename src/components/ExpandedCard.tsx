@@ -6,7 +6,7 @@ import html2canvas from "html2canvas";
 import StatBar from "./StatBar";
 import PixelArtAvatar from "./PixelArtAvatar";
 import MagicalBackground from "./MagicalBackground";
-import { playParchmentSfx, playMagicShimmerSfx, playQuillScratchSfx, playSwordClangSfx, playGoldenBrownMusic, playDorianConceptMusic, stopMusic } from "@/lib/sfx";
+import { playParchmentSfx, playMagicShimmerSfx, playQuillScratchSfx, playSwordClangSfx, playGoldenBrownMusic, playDorianConceptMusic, playImperialMarch, stopMusic } from "@/lib/sfx";
 
 interface ExpandedCardProps {
   entry: CalendarEntry;
@@ -52,6 +52,7 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   const isFiction = entry.category === "fiction";
 
   // Play open SFX first, then start music after SFX ends
+  const isDarthVader = entry.id === "f-darthvader";
   useEffect(() => {
     if (isFiction) {
       playMagicShimmerSfx(); // ~0.5s duration
@@ -61,7 +62,9 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
     // Delay music start until SFX finishes
     const sfxDuration = isFiction ? 600 : 450;
     const musicTimer = setTimeout(() => {
-      if (isFiction) {
+      if (isDarthVader) {
+        playImperialMarch();
+      } else if (isFiction) {
         playDorianConceptMusic();
       } else {
         playGoldenBrownMusic();

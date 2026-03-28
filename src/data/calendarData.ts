@@ -12,6 +12,7 @@ import vangoghGif from "@/assets/vangogh.gif";
 import einsteinGif from "@/assets/einstein.gif";
 import gagarinGif from "@/assets/gagarin.gif";
 import dobbyGif from "@/assets/dobby.gif";
+import katnissGif from "@/assets/katniss.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -507,6 +508,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "Dobby's last words — 'Such a beautiful place, to be with friends' — became one of the most emotional moments in the entire series.",
       "J.K. Rowling has said she cried while writing Dobby's death scene.",
+    ],
+  },
+  {
+    id: "f10",
+    name: "The Reaping — Katniss Everdeen",
+    type: "event",
+    category: "fiction",
+    genre: "scifi",
+    month: 3,
+    day: 15,
+    year: 74,
+    description:
+      "In the dystopian nation of Panem, the annual Reaping selects tributes for the Hunger Games. Katniss Everdeen volunteers in place of her sister Prim, setting in motion a revolution that will change the world forever.",
+    stats: [
+      { label: "Drama", value: 96 },
+      { label: "Impact", value: 94 },
+      { label: "Scale", value: 88 },
+    ],
+    image: "/assets/katniss-icon.jpg",
+    gif: katnissGif,
+    funFacts: [
+      "Suzanne Collins was inspired by channel-surfing between reality TV and Iraq War coverage.",
+      "Katniss is named after an edible aquatic plant, also known as arrowhead — fitting for an archer.",
     ],
   },
 ];

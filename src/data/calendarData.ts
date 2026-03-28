@@ -410,4 +410,27 @@ export const calendarEntries: CalendarEntry[] = [
       "His catchphrase 'You can't see me' became one of the most iconic memes in internet history.",
     ],
   },
+  {
+    id: "nf10",
+    name: "Vincent van Gogh",
+    type: "character",
+    category: "nonfiction",
+    genre: "history",
+    month: 3,
+    day: 30,
+    year: 1853,
+    description:
+      "Dutch Post-Impressionist painter whose work had a far-reaching influence on 20th-century art. Despite struggling with mental illness and poverty, he created over 2,100 artworks in just over a decade.",
+    stats: [
+      { label: "Artistry", value: 99 },
+      { label: "Influence", value: 96 },
+      { label: "Legacy", value: 100 },
+    ],
+    image: "/assets/vangogh-icon.jpg",
+    gif: vangoghGif,
+    funFacts: [
+      "Van Gogh sold only one painting during his lifetime — 'The Red Vineyard' — for 400 francs.",
+      "He created his most famous work, 'The Starry Night', while staying at a psychiatric asylum in Saint-Rémy-de-Provence.",
+    ],
+  },
 ];

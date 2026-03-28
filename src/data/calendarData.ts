@@ -17,6 +17,7 @@ import elizabethGif from "@/assets/elizabeth.gif";
 import mehrunesDagonGif from "@/assets/mehrunes-dagon.gif";
 import stalinGif from "@/assets/stalin.gif";
 import johnWickGif from "@/assets/john-wick.gif";
+import juliusCaesarGif from "@/assets/julius-caesar.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -631,6 +632,30 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "Keanu Reeves performed approximately 90% of his own stunts in the John Wick films.",
       "The Continental Hotel was inspired by real-world members-only clubs and the concept of criminal safe havens in fiction.",
+    ],
+  },
+  // Historical events
+  {
+    id: "h8",
+    name: "Assassination of Julius Caesar",
+    type: "event",
+    category: "nonfiction",
+    genre: "history",
+    month: 3,
+    day: 15,
+    year: -44,
+    description:
+      "On the Ides of March, Roman dictator Julius Caesar was assassinated by a group of senators led by Brutus and Cassius in the Theatre of Pompey. The murder plunged Rome into a series of civil wars that ultimately ended the Roman Republic and gave rise to the Roman Empire.",
+    stats: [
+      { label: "Impact", value: 100 },
+      { label: "Drama", value: 98 },
+      { label: "Intrigue", value: 95 },
+    ],
+    gif: juliusCaesarGif,
+    funFacts: [
+      "Caesar was stabbed 23 times, but a physician later determined only one wound was fatal.",
+      "Shakespeare's famous line 'Et tu, Brute?' was likely never actually spoken — the historical account suggests Caesar said nothing, or possibly spoke in Greek.",
+      "The assassination backfired politically: rather than restoring the Republic, it triggered civil wars that led to Augustus becoming the first Roman Emperor.",
     ],
   },
 ];

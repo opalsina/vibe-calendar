@@ -723,7 +723,7 @@ export const calendarEntries: CalendarEntry[] = [
     name: "Darth Vader",
     type: "character",
     category: "fiction",
-    genre: "sci-fi",
+    genre: "scifi",
     month: 4,
     day: 25,
     year: 1977,

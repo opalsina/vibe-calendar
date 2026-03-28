@@ -1,3 +1,5 @@
+import lukeCardviewGif from "@/assets/luke-cardview.gif";
+
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
 
@@ -136,6 +138,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Charisma", value: 78 },
     ],
     image: "/assets/luke-skywalker.png",
+    gif: lukeCardviewGif,
     funFacts: [
       "Mark Hamill originally auditioned for the role of Han Solo, not Luke.",
       "Luke's original surname in early drafts was 'Starkiller'.",

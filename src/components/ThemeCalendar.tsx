@@ -226,20 +226,21 @@ const ThemeCalendar = () => {
                   ))}
                 </div>
               </div>
-              {(() => {
-                const iconEntry = entries.find(e => e.image) || entries.find(e => e.pixelArtType);
-                if (iconEntry?.image) {
-                  return <img src={iconEntry.image} alt={iconEntry.name} className="w-10 h-10 rounded-lg object-cover shrink-0 bg-secondary" />;
-                }
-                if (iconEntry?.pixelArtType) {
-                  return <PixelArtAvatar characterType={iconEntry.pixelArtType} size={40} className="rounded-lg shrink-0" />;
-                }
-                return (
-                  <div className="w-10 h-10 rounded-full border flex items-center justify-center shrink-0 bg-[hsl(33,20%,25%)] border-[hsl(var(--rs-stone))]">
-                    <span className="text-[9px] text-muted-foreground">img</span>
-                  </div>
-                );
-              })()}
+              <div className="flex flex-col gap-1 shrink-0">
+                {entries.map((e) => {
+                  if (e.image) {
+                    return <img key={e.id} src={e.image} alt={e.name} className="w-10 h-10 rounded-lg object-cover bg-secondary" />;
+                  }
+                  if (e.pixelArtType) {
+                    return <PixelArtAvatar key={e.id} characterType={e.pixelArtType} size={40} className="rounded-lg" />;
+                  }
+                  return (
+                    <div key={e.id} className="w-10 h-10 rounded-full border flex items-center justify-center bg-[hsl(33,20%,25%)] border-[hsl(var(--rs-stone))]">
+                      <span className="text-[9px] text-muted-foreground">img</span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           ))}
         </div>

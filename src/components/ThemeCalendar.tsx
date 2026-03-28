@@ -99,7 +99,7 @@ const ThemeCalendar = () => {
       .filter((wd) => wd.entries.length > 0);
   }, [weekDays, filteredEntries]);
 
-  const isFiction = category === "fiction";
+  const isFiction = category === "fiction" || category === "both";
 
   return (
     <div className="min-h-screen bg-background px-3 py-4 md:p-8">

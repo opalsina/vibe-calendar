@@ -48,6 +48,14 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
           </div>
         </div>
 
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          className="absolute top-3 right-3 p-1.5 rounded-full bg-background/60 backdrop-blur-sm text-foreground hover:bg-background/80 transition-colors"
+        >
+          <X className="w-4 h-4" />
+        </button>
+
         {/* Content */}
         <div className="p-4 md:p-5">
           <div className="mb-3">

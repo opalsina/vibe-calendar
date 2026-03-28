@@ -64,6 +64,7 @@ export const calendarEntries: CalendarEntry[] = [
     ],
     image: "/assets/aragorn-icon.jpg",
     gif: aragornGif,
+    legendary: true,
     funFacts: [
       "His true name, Elessar, means 'Elfstone' in Quenya.",
       "He wandered Middle-earth for decades under the alias 'Strider' before claiming his throne.",
@@ -130,6 +131,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Charisma", value: 80 },
     ],
     pixelArtType: "gandalf",
+    legendary: true,
     funFacts: [
       "Gandalf is over 2,000 years old in Middle-earth, but his true spirit is timeless as a Maia.",
       "He is one of only three beings to have wielded an Elven Ring of Power.",
@@ -174,6 +176,7 @@ export const calendarEntries: CalendarEntry[] = [
     ],
     image: "/assets/luke-skywalker-icon.jpg",
     gif: lukeCardviewGif,
+    legendary: true,
     funFacts: [
       "Mark Hamill originally auditioned for the role of Han Solo, not Luke.",
       "Luke's original surname in early drafts was 'Starkiller'.",
@@ -655,6 +658,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Intrigue", value: 95 },
     ],
     gif: juliusCaesarGif,
+    legendary: true,
     funFacts: [
       "Caesar was stabbed 23 times, but a physician later determined only one wound was fatal.",
       "Shakespeare's famous line 'Et tu, Brute?' was likely never actually spoken — the historical account suggests Caesar said nothing, or possibly spoke in Greek.",
@@ -679,6 +683,7 @@ export const calendarEntries: CalendarEntry[] = [
     ],
     image: "/assets/kratos-icon.jpg",
     gif: kratosGif,
+    legendary: true,
     funFacts: [
       "Kratos' signature Blades of Chaos were inspired by the concept of weapons that could never be discarded — they are literally chained to his arms as a reminder of his servitude.",
       "The 2018 soft reboot shifted the setting from Greek to Norse mythology and introduced Kratos' son Atreus, transforming the series from pure action to an emotional father-son journey.",

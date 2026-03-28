@@ -1,7 +1,8 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { CalendarEntry, calendarEntries, Category } from "@/data/calendarData";
 import { cn } from "@/lib/utils";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import CategoryToggle from "@/components/CategoryToggle";
 import EntryCard from "@/components/EntryCard";
 import ExpandedCard from "@/components/ExpandedCard";
@@ -31,6 +32,7 @@ const ThemeCalendar = () => {
     return start;
   });
   const [selectedEntry, setSelectedEntry] = useState<CalendarEntry | null>(null);
+  const [slideDirection, setSlideDirection] = useState(0); // -1 left, 1 right
 
   const filteredEntries = useMemo(
     () => category === "both" ? calendarEntries : calendarEntries.filter((e) => e.category === category),
@@ -41,17 +43,20 @@ const ThemeCalendar = () => {
   const firstDayOfWeek = new Date(currentYear, currentMonth, 1).getDay();
 
   const prevWeek = () => {
+    setSlideDirection(-1);
     const d = new Date(currentWeekStart);
     d.setDate(d.getDate() - 7);
     setCurrentWeekStart(d);
   };
   const nextWeek = () => {
+    setSlideDirection(1);
     const d = new Date(currentWeekStart);
     d.setDate(d.getDate() + 7);
     setCurrentWeekStart(d);
   };
 
   const prevMonth = () => {
+    setSlideDirection(-1);
     if (currentMonth === 0) {
       setCurrentMonth(11);
       setCurrentYear((y) => y - 1);
@@ -61,6 +66,7 @@ const ThemeCalendar = () => {
   };
 
   const nextMonth = () => {
+    setSlideDirection(1);
     if (currentMonth === 11) {
       setCurrentMonth(0);
       setCurrentYear((y) => y + 1);
@@ -100,6 +106,23 @@ const ThemeCalendar = () => {
       .filter((wd) => wd.entries.length > 0);
   }, [weekDays, filteredEntries]);
 
+  const monthKey = `${currentYear}-${currentMonth}`;
+
+  const slideVariants = {
+    enter: (dir: number) => ({
+      x: dir > 0 ? 300 : -300,
+      opacity: 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+    },
+    exit: (dir: number) => ({
+      x: dir > 0 ? -300 : 300,
+      opacity: 0,
+    }),
+  };
+
   return (
     <div className="min-h-screen px-3 py-4 md:p-8 theme-runescape bg-background">
       <div className="max-w-5xl mx-auto rs-stone-frame rounded-lg p-3 md:p-6">
@@ -121,14 +144,28 @@ const ThemeCalendar = () => {
           </button>
         </div>
 
-        {/* Desktop: Month navigation */}
+        {/* Desktop: Month navigation with decorations */}
         <div className="hidden md:flex items-center justify-center gap-3 mb-6">
           <button onClick={prevMonth} className="p-2 rounded-lg rs-button">
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-2xl font-display tracking-wide min-w-[200px] text-center rs-gold-text">
-            {MONTH_NAMES[currentMonth]} {currentYear}
-          </h1>
+          <div className="flex items-center gap-3">
+            <Sparkles className="w-4 h-4 rs-gold-text header-sparkle" />
+            <AnimatePresence mode="wait" custom={slideDirection}>
+              <motion.h1
+                key={monthKey}
+                custom={slideDirection}
+                initial={{ opacity: 0, y: slideDirection > 0 ? 15 : -15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: slideDirection > 0 ? -15 : 15 }}
+                transition={{ duration: 0.25 }}
+                className="text-2xl font-display tracking-wide min-w-[200px] text-center rs-gold-text"
+              >
+                {MONTH_NAMES[currentMonth]} {currentYear}
+              </motion.h1>
+            </AnimatePresence>
+            <Sparkles className="w-4 h-4 rs-gold-text header-sparkle" style={{ animationDelay: "1.5s" }} />
+          </div>
           <button onClick={nextMonth} className="p-2 rounded-lg rs-button">
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -174,8 +211,8 @@ const ThemeCalendar = () => {
           ))}
         </div>
 
-        {/* Desktop: Month grid */}
-        <div className="hidden md:block">
+        {/* Desktop: Month grid with glassmorphism */}
+        <div className="hidden md:block overflow-hidden">
           <div className="grid grid-cols-7 gap-1 mb-1">
             {DAY_NAMES.map((d) => (
               <div key={d} className="text-center text-xs font-display tracking-widest py-2 rs-gold-text">
@@ -183,43 +220,58 @@ const ThemeCalendar = () => {
               </div>
             ))}
           </div>
-          <div className="grid grid-cols-7 gap-1">
-            {Array.from({ length: firstDayOfWeek }).map((_, i) => (
-              <div key={`empty-${i}`} className="min-h-[100px] rounded-lg bg-[hsl(30,18%,16%)] border border-[hsl(var(--rs-stone)/0.3)]" />
-            ))}
-            {Array.from({ length: daysInMonth }).map((_, i) => {
-              const day = i + 1;
-              const entries = getEntriesForDay(currentMonth + 1, day);
-              const characters = entries.filter((e) => e.type === "character");
-              const events = entries.filter((e) => e.type === "event");
-              return (
-                <div
-                  key={day}
-                  className={cn(
-                    "min-h-[100px] rounded-lg p-1.5 transition-colors border",
-                    entries.length > 0
-                      ? "border-[hsl(var(--rs-gold)/0.4)] bg-[hsl(33,25%,22%)]"
-                      : "border-[hsl(var(--rs-stone)/0.5)] bg-[hsl(33,22%,18%)]"
-                  )}
-                >
-                  <span className={cn(
-                    "text-xs font-display",
-                    entries.length > 0 ? "rs-gold-text" : "text-muted-foreground"
-                  )}>
-                    {day}
-                  </span>
-                  <div className="mt-1 flex flex-col gap-0.5">
-                    {characters.map((c) => (
-                      <EntryCard key={c.id} entry={c} onClick={() => setSelectedEntry(c)} />
-                    ))}
-                    {events.map((e) => (
-                      <EntryCard key={e.id} entry={e} onClick={() => setSelectedEntry(e)} />
-                    ))}
+          <AnimatePresence mode="wait" custom={slideDirection}>
+            <motion.div
+              key={monthKey}
+              custom={slideDirection}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="grid grid-cols-7 gap-1"
+            >
+              {Array.from({ length: firstDayOfWeek }).map((_, i) => (
+                <div key={`empty-${i}`} className="min-h-[100px] rounded-lg bg-[hsl(30,18%,16%/0.6)] border border-[hsl(var(--rs-stone)/0.2)] calendar-cell calendar-cell-empty backdrop-blur-sm" />
+              ))}
+              {Array.from({ length: daysInMonth }).map((_, i) => {
+                const day = i + 1;
+                const entries = getEntriesForDay(currentMonth + 1, day);
+                const characters = entries.filter((e) => e.type === "character");
+                const events = entries.filter((e) => e.type === "event");
+                const hasLegendary = entries.some(e => e.legendary);
+                return (
+                  <div
+                    key={day}
+                    className={cn(
+                      "min-h-[100px] rounded-lg p-1.5 border calendar-cell",
+                      entries.length > 0
+                        ? cn(
+                            "border-[hsl(var(--rs-gold)/0.3)] bg-[hsl(33,25%,22%/0.7)] calendar-cell-active",
+                            hasLegendary && "legendary-shimmer"
+                          )
+                        : "border-[hsl(var(--rs-stone)/0.3)] bg-[hsl(33,22%,18%/0.5)] calendar-cell-empty"
+                    )}
+                  >
+                    <span className={cn(
+                      "text-xs font-display",
+                      entries.length > 0 ? "rs-gold-text" : "text-muted-foreground"
+                    )}>
+                      {day}
+                    </span>
+                    <div className="mt-1 flex flex-col gap-0.5">
+                      {characters.map((c) => (
+                        <EntryCard key={c.id} entry={c} onClick={() => setSelectedEntry(c)} />
+                      ))}
+                      {events.map((e) => (
+                        <EntryCard key={e.id} entry={e} onClick={() => setSelectedEntry(e)} />
+                      ))}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 

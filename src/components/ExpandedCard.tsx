@@ -4,6 +4,7 @@ import { X, CalendarPlus, User, Zap, Sparkles, Check, Share2 } from "lucide-reac
 import { useState, useEffect } from "react";
 import StatBar from "./StatBar";
 import PixelArtAvatar from "./PixelArtAvatar";
+import MagicalBackground from "./MagicalBackground";
 import { playParchmentSfx, playMagicShimmerSfx, playQuillScratchSfx, playSwordClangSfx, playGoldenBrownMusic, playDorianConceptMusic, stopMusic } from "@/lib/sfx";
 
 interface ExpandedCardProps {
@@ -95,7 +96,6 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
       setShared(true);
       setTimeout(() => setShared(false), 2000);
     } catch {
-      // fallback
       const ta = document.createElement("textarea");
       ta.value = text;
       document.body.appendChild(ta);
@@ -130,11 +130,15 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
         onClick={(e) => e.stopPropagation()}
         className={cn(
           "relative w-full max-h-[90vh] md:max-w-lg rounded-t-xl md:rounded-xl overflow-y-auto animate-fade-in",
-          cardClass
+          cardClass,
+          entry.legendary && "legendary-glow"
         )}
       >
+        {/* Magical animated background */}
+        <MagicalBackground variant={isFiction ? "fiction" : "nonfiction"} />
+
         {/* Image + Stats side by side */}
-        <div className="flex gap-3 p-4">
+        <div className="relative flex gap-3 p-4">
           <div className={cn("w-1/2 aspect-square rounded-lg flex items-center justify-center shrink-0 border", imageBg)}>
             {entry.gif ? (
               <img src={entry.gif} alt={entry.name} className="h-full w-full object-contain rounded-lg" />
@@ -156,16 +160,26 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
           </div>
         </div>
 
+        {/* Legendary badge */}
+        {entry.legendary && (
+          <div className="absolute top-12 left-4 z-10">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-display uppercase tracking-widest bg-gradient-to-r from-amber-500/20 to-yellow-400/20 text-amber-300 border border-amber-500/30">
+              <Sparkles className="w-3 h-3" />
+              Legendary
+            </span>
+          </div>
+        )}
+
         {/* Close button */}
         <button
           onClick={onClose}
-          className={cn("absolute top-3 right-3 p-1.5 rounded-full transition-colors border", closeButtonBg)}
+          className={cn("absolute top-3 right-3 p-1.5 rounded-full transition-colors border z-10", closeButtonBg)}
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Content */}
-        <div className="p-4 md:p-5">
+        <div className="relative p-4 md:p-5">
           <div className="mb-3">
             <span className={cn("text-xs font-display uppercase tracking-widest", accentTextClass)}>
               {entry.type === "character" ? "Character" : "Event"} · {entry.category === "fiction" ? "Fiction" : "Historical"}

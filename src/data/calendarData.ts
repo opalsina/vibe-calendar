@@ -156,7 +156,7 @@ export const calendarEntries: CalendarEntry[] = [
       { label: "Combat", value: 85 },
       { label: "Charisma", value: 78 },
     ],
-    image: "/assets/luke-skywalker.png",
+    image: "/assets/luke-skywalker-icon.jpg",
     gif: lukeCardviewGif,
     funFacts: [
       "Mark Hamill originally auditioned for the role of Han Solo, not Luke.",

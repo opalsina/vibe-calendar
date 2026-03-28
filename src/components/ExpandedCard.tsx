@@ -74,6 +74,39 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleShare = async () => {
+    const dateStr = new Date(2024, entry.month - 1, entry.day).toLocaleDateString("en-US", { month: "long", day: "numeric" });
+    const statsStr = entry.stats.map(s => `${s.label}: ${s.value}/100`).join("\n");
+    const factsStr = entry.funFacts?.length ? "\n\nFun Facts:\n" + entry.funFacts.map((f, i) => `${i + 1}. ${f}`).join("\n") : "";
+    const text = [
+      `📅 ${entry.name}`,
+      `${dateStr}, ${entry.year}${entry.year < 0 ? " BC" : ""}`,
+      `${entry.category === "fiction" ? "🎭 Fiction" : "📜 Historical"} · ${entry.type === "character" ? "Character" : "Event"}`,
+      "",
+      entry.description,
+      "",
+      "Stats:",
+      statsStr,
+      factsStr,
+    ].join("\n");
+
+    try {
+      await navigator.clipboard.writeText(text);
+      setShared(true);
+      setTimeout(() => setShared(false), 2000);
+    } catch {
+      // fallback
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      setShared(true);
+      setTimeout(() => setShared(false), 2000);
+    }
+  };
+
   const isDnD = isFiction;
 
   // Style tokens

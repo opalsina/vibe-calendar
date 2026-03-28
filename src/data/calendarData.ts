@@ -9,6 +9,7 @@ import chernobylGif from "@/assets/chernobyl.gif";
 import simoHayhaGif from "@/assets/simo-hayha.gif";
 import johnCenaGif from "@/assets/john-cena.gif";
 import vangoghGif from "@/assets/vangogh.gif";
+import einsteinGif from "@/assets/einstein.gif";
 
 export type EntryType = "character" | "event";
 export type Category = "fiction" | "nonfiction" | "both";
@@ -433,6 +434,29 @@ export const calendarEntries: CalendarEntry[] = [
     funFacts: [
       "Van Gogh sold only one painting during his lifetime — 'The Red Vineyard' — for 400 francs.",
       "He created his most famous work, 'The Starry Night', while staying at a psychiatric asylum in Saint-Rémy-de-Provence.",
+    ],
+  },
+  {
+    id: "nf11",
+    name: "Albert Einstein",
+    type: "character",
+    category: "nonfiction",
+    genre: "history",
+    month: 3,
+    day: 14,
+    year: 1879,
+    description:
+      "German-born theoretical physicist, widely regarded as one of the greatest scientists of all time. Developer of the theory of relativity and contributor to quantum mechanics. His birthday, March 14, is also celebrated as Pi Day (3.14).",
+    stats: [
+      { label: "Genius", value: 100 },
+      { label: "Influence", value: 99 },
+      { label: "Legacy", value: 100 },
+    ],
+    image: "/assets/einstein-icon.jpg",
+    gif: einsteinGif,
+    funFacts: [
+      "Einstein's brain was removed during his autopsy and studied for decades — it had an unusually large parietal lobe.",
+      "He renounced his German citizenship at age 17 to avoid military service and was stateless for five years.",
     ],
   },
 ];

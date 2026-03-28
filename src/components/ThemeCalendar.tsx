@@ -123,9 +123,23 @@ const ThemeCalendar = () => {
     }),
   };
 
+  const isHistorical = category === "nonfiction";
+
   return (
-    <div className="min-h-screen px-3 py-4 md:p-8 theme-runescape bg-background">
-      <div className="max-w-5xl mx-auto rs-stone-frame rounded-lg p-3 md:p-6">
+    <div className={cn("min-h-screen px-3 py-4 md:p-8 theme-runescape transition-colors duration-500", isHistorical ? "bg-[hsl(35,25%,18%)]" : "bg-background")}>
+      {/* Parchment background for historical mode */}
+      {isHistorical && (
+        <div
+          className="fixed inset-0 z-0 opacity-15 pointer-events-none"
+          style={{
+            backgroundImage: "url(/assets/parchment-bg.png)",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
+      )}
+      <div className={cn("relative z-10 max-w-5xl mx-auto rs-stone-frame rounded-lg p-3 md:p-6", isHistorical && "bg-[hsl(33,22%,16%/0.85)] backdrop-blur-sm")}>
         {/* Header */}
         <div className="flex items-center justify-center mb-3 md:mb-6">
           <CategoryToggle value={category} onChange={setCategory} />

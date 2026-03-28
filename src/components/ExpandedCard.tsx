@@ -57,6 +57,7 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
   }, []);
 
   const handleAddToCalendar = () => {
+    if (isFiction) playSwordClangSfx(); else playQuillScratchSfx();
     const icsContent = generateIcs(entry);
     const blob = new Blob([icsContent], { type: "text/calendar" });
     const url = URL.createObjectURL(blob);

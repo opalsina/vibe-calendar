@@ -45,6 +45,7 @@ export interface CalendarEntry {
   pixelArtType?: string;
   funFacts?: string[];
   legendary?: boolean;
+  cardBg?: string;
 }
 
 export const calendarEntries: CalendarEntry[] = [
@@ -726,7 +727,7 @@ export const calendarEntries: CalendarEntry[] = [
     genre: "scifi",
     month: 4,
     day: 25,
-    year: 1977,
+    year: -19,
     description:
       "Born as Anakin Skywalker on the desert planet of Tatooine, he was believed to be the Chosen One destined to bring balance to the Force. Seduced by the dark side and manipulated by Emperor Palpatine, he became Darth Vader — the most feared Sith Lord in the galaxy. His fall and eventual redemption remain one of the greatest sagas in fiction.",
     stats: [
@@ -737,6 +738,7 @@ export const calendarEntries: CalendarEntry[] = [
     gif: darthVaderGif,
     image: darthVaderThumb,
     legendary: true,
+    cardBg: "/assets/darth-vader-bg.jpg",
     funFacts: [
       "Darth Vader's iconic breathing sound was created by recording a scuba regulator.",
       "David Prowse, who wore the Vader suit, didn't know his lines would be dubbed over by James Earl Jones until the film premiered.",

@@ -164,6 +164,17 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
           entry.legendary && "legendary-glow"
         )}
       >
+        {/* Custom card background */}
+        {entry.cardBg && (
+          <div
+            className="absolute inset-0 z-0 rounded-xl overflow-hidden pointer-events-none opacity-20"
+            style={{
+              backgroundImage: `url(${entry.cardBg})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          />
+        )}
         {/* Magical animated background */}
         <MagicalBackground variant={isFiction ? "fiction" : "nonfiction"} />
 
@@ -212,7 +223,7 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
             </span>
             <h2 className={cn("text-xl md:text-2xl font-display mt-1", accentTextClass)}>{entry.name}</h2>
             <p className="text-sm text-muted-foreground font-body">
-              {new Date(2024, entry.month - 1, entry.day).toLocaleDateString("en-US", { month: "long", day: "numeric" })}, {entry.year}{entry.year < 0 ? " BC" : ""} — {(() => {
+              {new Date(2024, entry.month - 1, entry.day).toLocaleDateString("en-US", { month: "long", day: "numeric" })}, {Math.abs(entry.year)}{entry.year < 0 ? (entry.genre === "scifi" ? " BBY" : " BC") : ""} — {(() => {
                 const now = new Date();
                 const yearsAgo = now.getFullYear() - entry.year;
                 return `${Math.abs(yearsAgo)} years ago`;

@@ -56,6 +56,10 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+  const isNonfiction = entry.category === "nonfiction";
+  const accentTextClass = isNonfiction ? "rs-teal-text" : "rs-gold-text";
+  const accentColor = isNonfiction ? "--rs-teal" : "--rs-gold";
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-background/80 backdrop-blur-sm"
@@ -97,10 +101,10 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
         {/* Content */}
         <div className="p-4 md:p-5">
           <div className="mb-3">
-            <span className="text-xs font-display uppercase tracking-widest rs-gold-text">
+            <span className={cn("text-xs font-display uppercase tracking-widest", accentTextClass)}>
               {entry.type === "character" ? "Character" : "Event"} · {entry.category === "fiction" ? "Fiction" : "Historical"}
             </span>
-            <h2 className="text-xl md:text-2xl font-display mt-1 rs-gold-text">{entry.name}</h2>
+            <h2 className={cn("text-xl md:text-2xl font-display mt-1", accentTextClass)}>{entry.name}</h2>
             <p className="text-sm text-muted-foreground font-body">
               {new Date(2024, entry.month - 1, entry.day).toLocaleDateString("en-US", { month: "long", day: "numeric" })}, {entry.year}{entry.year < 0 ? " BC" : ""} — {(() => {
                 const now = new Date();
@@ -116,14 +120,14 @@ const ExpandedCard = ({ entry, onClose }: ExpandedCardProps) => {
 
           {entry.funFacts && entry.funFacts.length > 0 && (
             <div className="mb-4">
-              <h3 className="flex items-center gap-1.5 text-sm font-display uppercase tracking-widest mb-2 rs-gold-text">
+              <h3 className={cn("flex items-center gap-1.5 text-sm font-display uppercase tracking-widest mb-2", accentTextClass)}>
                 <Sparkles className="w-3.5 h-3.5" />
                 Fun Facts
               </h3>
               <ul className="space-y-1.5">
                 {entry.funFacts.map((fact, i) => (
                   <li key={i} className="text-sm text-foreground/70 font-body leading-relaxed flex gap-2">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 bg-[hsl(var(--rs-gold)/0.6)]" />
+                    <span className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 bg-[hsl(var(${accentColor})/0.6)]`} />
                     {fact}
                   </li>
                 ))}
